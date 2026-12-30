@@ -1,0 +1,14 @@
+{
+  "name": "estrato",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ESTRATO: automatización minera en corte transversal",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "art": "python3 tools/art/build_game.py"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

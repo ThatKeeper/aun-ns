@@ -1,0 +1,412 @@
+{
+ "tile_slate_blob47": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Es la referencia del estilo; las 47 piezas encajan sin costuras. En masas grandes el módulo de 48 px se nota algo"
+ },
+ "bg_slate_wall": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 4,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4
+  },
+  "motivo": "Queda por detrás del terreno en grises; se repite cada 96 px"
+ },
+ "bg_slate_mid": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Da profundidad; el lado derecho se funde a propósito con el fondo"
+ },
+ "tile_crack_overlay": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Los cuatro pasos crecen con claridad; el primero es discreto a x1"
+ },
+ "deco_slate_stalactite": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4
+  },
+  "motivo": "Afilada y asimétrica; punta de 1 px"
+ },
+ "deco_slate_stalagmite": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 4,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4
+  },
+  "motivo": "La más pequeña se pierde un poco sobre la pared"
+ },
+ "deco_moss_overlay": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Sigue el perfil exacto del labio y da el único verde"
+ },
+ "deco_slate_rocks": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Rehechas: una era una bola perfecta"
+ },
+ "deco_slate_formation": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 4,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4
+  },
+  "motivo": "Rehecha dos veces; ahora usa la técnica del terreno"
+ },
+ "deco_crystal_glow": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4
+  },
+  "motivo": "Punto focal claro; solo hay una variante"
+ },
+ "ore_iron": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Lleno, parcial y agotado se distinguen también en grises"
+ },
+ "item_iron_raw": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Se lee sobre la cinta; el lado en sombra es oscuro"
+ },
+ "item_iron_crushed": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Montón inconfundible frente al bruto"
+ },
+ "item_iron_processed": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Lingote claro con marca ocre"
+ },
+ "icon_iron": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Dos masas con óxido y lingote; el bruto exigió tres rondas"
+ },
+ "machine_drill": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 5
+  },
+  "motivo": "Se sigue motor, engranaje y barrena; el pistón le da peso"
+ },
+ "machine_crusher": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 5
+  },
+  "motivo": "Las mandíbulas explican la función; el mineral baja sin salto"
+ },
+ "power_generator": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 5
+  },
+  "motivo": "Hogar, pistones y bobina se leen de izquierda a derecha"
+ },
+ "ui_status_lights": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5,
+   "animacion": 5
+  },
+  "motivo": "Siete formas distintas también sin color"
+ },
+ "belt_basic_straight": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "El larguero ocre la separa de una tubería; a x1 es fina"
+ },
+ "belt_basic_curve": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Bordes idénticos a la recta en cada frame"
+ },
+ "belt_basic_end": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Tambor reconocible"
+ },
+ "belt_support": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4
+  },
+  "motivo": "Pieza auxiliar sobria"
+ },
+ "power_cable": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Los pulsos coinciden en todos los bordes; las cajas repiten mucho en tramos cortos"
+ },
+ "power_cable_hanging": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 4,
+   "silueta": 5,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Se lee con corriente; sin corriente casi desaparece en zonas oscuras, como un cable real"
+ },
+ "power_pole": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Franja y aisladores iguales a los de las máquinas"
+ },
+ "player_idle": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Casco, visor y bufanda lo identifican; respiración discreta"
+ },
+ "player_run": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 5
+  },
+  "motivo": "Contacto, apoyo, paso e impulso claros; el brazo lejano se confunde un poco"
+ },
+ "fx_dust_small": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 4,
+   "legibilidad": 4,
+   "silueta": 5,
+   "luz_material": 4,
+   "proporcion": 4,
+   "acabado": 4,
+   "animacion": 4
+  },
+  "motivo": "Se abre y se deshace; el tono arena destaca sobre la pizarra"
+ },
+ "fx_sparks": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 4,
+   "luz_material": 4,
+   "proporcion": 5,
+   "acabado": 4,
+   "animacion": 5
+  },
+  "motivo": "Salen, caen y se enfrían; los puntos sueltos son intencionados"
+ },
+ "ui_window": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Fondo plano; no se confunde con el escenario"
+ },
+ "ui_button": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "Cinco estados distintos en grises, salvo pulsado y desactivado, que se parecen más"
+ },
+ "ui_slot": {
+  "estado": "terminado",
+  "notas": {
+   "coherencia": 5,
+   "legibilidad": 5,
+   "silueta": 5,
+   "luz_material": 5,
+   "proporcion": 5,
+   "acabado": 5
+  },
+  "motivo": "La selección se ve de lejos"
+ }
+}

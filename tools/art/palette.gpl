@@ -1,0 +1,68 @@
+GIMP Palette
+Name: Mina - paleta maestra
+Columns: 6
+#
+ 13  15  26	carbon0
+ 28  32  48	carbon1
+ 52  58  77	carbon2
+ 90  98 120	carbon3
+ 42  30  46	soil0
+ 74  51  64	soil1
+118  80  73	soil2
+168 122  92	soil3
+214 173 128	soil4
+ 20  29  51	slate0
+ 34  51  79	slate1
+ 55  83 114	slate2
+ 90 127 152	slate3
+152 188 192	slate4
+ 15  38  49	karst0
+ 26  66  73	karst1
+ 47 104  95	karst2
+ 92 150 120	karst3
+168 201 149	karst4
+ 30  21  51	basalt0
+ 54  35  79	basalt1
+ 87  58 107	basalt2
+133  90 134	basalt3
+191 143 163	basalt4
+ 36  39  56	steel0
+ 63  67  86	steel1
+ 99 103 120	steel2
+142 144 153	steel3
+189 188 184	steel4
+236 230 214	steel5
+ 79  35  32	paint0
+143  68  34	paint1
+207 122  38	paint2
+240 176  74	paint3
+ 90  26  53	copper0
+168  58  69	copper1
+232 112  88	copper2
+255 189 148	copper3
+ 90  74  72	sand0
+143 122  98	sand1
+196 173 130	sand2
+236 220 174	sand3
+ 15  53  87	water0
+ 23 106 138	water1
+ 47 167 173	water2
+156 230 211	water3
+ 71  26 115	crystal0
+138  47 184	crystal1
+216  95 224	crystal2
+255 192 245	crystal3
+ 28  59  51	moss0
+ 53 112  63	moss1
+100 150  63	moss2
+169 198  90	moss3
+224  83  31	flame0
+255 154  60	flame1
+255 209 102	flame2
+255 243 196	flame3
+ 15 127 240	energy0
+ 43 224 255	energy1
+ 47 208 122	ok0
+255 230  46	warn0
+255  51  82	danger0
+255 255 255	select0

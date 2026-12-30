@@ -1,0 +1,39 @@
+// m: tipo de proceso. T: temperatura del proceso en °C (el horno debe alcanzarla). by: salida secundaria (segundo puerto).
+const R = (m, n, i, o, t, x = {}) => ({ m, n, in: i, out: o, t, ...x });
+export const RECIPES = {
+  fe: R('fundir', 'Fundir hierro', { hierro: 2 }, { l_hierro: 1 }, 4, { T: 1150 }), cu: R('fundir', 'Fundir cobre', { cobre: 2 }, { l_cobre: 1 }, 4, { T: 1085 }),
+  fe_t: R('fundir', 'Fundir hierro triturado', { hierro_t: 2 }, { l_hierro: 1 }, 3, { T: 1150 }), cu_t: R('fundir', 'Fundir cobre triturado', { cobre_t: 2 }, { l_cobre: 1 }, 3, { T: 1085 }),
+  fe_c: R('fundir', 'Fundir concentrado de hierro', { hierro_c: 1 }, { l_hierro: 1 }, 2, { T: 1150 }), cu_c: R('fundir', 'Fundir concentrado de cobre', { cobre_c: 1 }, { l_cobre: 1 }, 2, { T: 1085 }),
+  vidrio: R('fundir', 'Vidrio', { arena: 2 }, { vidrio: 1 }, 4, { T: 1150 }), ladrillo: R('fundir', 'Cocer ladrillo refractario', { arcilla: 2 }, { ladrillo: 1 }, 4, { T: 950 }),
+  coque: R('fundir', 'Coquizar carbón', { carbon: 2 }, { coque: 1 }, 4, { T: 1000, pol: 2 }), cemento: R('fundir', 'Calcinar cemento', { caliza: 2, arcilla: 1 }, { cemento: 2 }, 5, { T: 1200 }),
+  acero: R('fundir', 'Acero al coque', { l_hierro: 2, coque: 1 }, { acero: 1 }, 6, { T: 1600, by: { escoria: 1 } }), acero_a: R('fundir', 'Acero de arco', { l_hierro: 4, coque: 1 }, { acero: 3 }, 6, { T: 1800, by: { escoria: 1 } }),
+  niquel: R('fundir', 'Fundir níquel', { niquel_t: 2 }, { l_niquel: 1 }, 5, { T: 1500 }), cobalto: R('fundir', 'Fundir cobalto', { cobalto_t: 2 }, { l_cobalto: 1 }, 5, { T: 1550 }), titanio: R('fundir', 'Reducir titanio', { titanio_t: 2, coque: 1 }, { l_titanio: 1 }, 6, { T: 1700 }),
+  tungsteno: R('fundir', 'Sinterizar tungsteno', { tungsteno_t: 3, coque: 1 }, { l_tungsteno: 1 }, 8, { T: 3400 }), aleacion: R('fundir', 'Superaleación', { l_titanio: 1, l_niquel: 1, l_cobalto: 1 }, { aleacion: 2 }, 8, { T: 2200 }),
+
+  tr_fe: R('triturar', 'Triturar hierro', { hierro: 2 }, { hierro_t: 3 }, 2.5, { by: { grava: 1 } }), tr_cu: R('triturar', 'Triturar cobre', { cobre: 2 }, { cobre_t: 3 }, 2.5, { by: { grava: 1 } }), tr_pi: R('triturar', 'Triturar piedra', { piedra: 2 }, { grava: 2 }, 2),
+  tr_ti: R('triturar', 'Triturar titanio', { titanio: 2 }, { titanio_t: 3 }, 4, { by: { arena: 1 } }), tr_ni: R('triturar', 'Triturar níquel', { niquel: 2 }, { niquel_t: 3 }, 3, { by: { grava: 1 } }), tr_co: R('triturar', 'Triturar cobalto', { cobalto: 2 }, { cobalto_t: 3 }, 3.5, { by: { grava: 1 } }), tr_w: R('triturar', 'Triturar tungsteno', { tungsteno: 2 }, { tungsteno_t: 3 }, 5, { by: { grava: 1 } }),
+
+  lv_fe: R('lavar', 'Lavar hierro', { hierro_t: 2 }, { hierro_c: 2 }, 3, { fin: { agua: 20 }, fout: { agua_sucia: 18 } }), lv_cu: R('lavar', 'Lavar cobre', { cobre_t: 2 }, { cobre_c: 2 }, 3, { fin: { agua: 20 }, fout: { agua_sucia: 18 } }),
+  cr_gr: R('cribar', 'Cribar grava', { grava: 4 }, { arena: 2 }, 3, { by: { hierro_t: 1 } }), cr_es: R('cribar', 'Recuperar escoria', { escoria: 3 }, { arena: 1 }, 4, { by: { niquel_t: 1 } }), cr_ar: R('cribar', 'Separar arena', { arena: 4 }, { arcilla: 2 }, 3, { by: { cobre_t: 1 } }),
+  ml_gr: R('moler', 'Moler grava', { grava: 2 }, { arena: 2 }, 2), ml_es: R('moler', 'Cemento de escoria', { escoria: 2 }, { cemento: 1 }, 3), ml_fo: R('moler', 'Moler madera fósil', { fosil: 2 }, { carbon: 2 }, 3, { by: { caliza: 1 } }),
+
+  placa: R('prensar', 'Placa de hierro', { l_hierro: 1 }, { p_hierro: 1 }, 1.6, { hand: 1 }), engranaje: R('prensar', 'Engranaje', { l_hierro: 2 }, { engranaje: 1 }, 2, { hand: 1 }), placa_a: R('prensar', 'Placa de acero', { acero: 1 }, { p_acero: 1 }, 2.4), placa_t: R('prensar', 'Placa de titanio', { l_titanio: 1 }, { p_titanio: 1 }, 3),
+  tubo: R('laminar', 'Tubo', { l_hierro: 1 }, { tubo: 1 }, 1.6, { hand: 1 }), cable: R('laminar', 'Cable', { l_cobre: 1 }, { cable: 2 }, 1.4, { hand: 1 }),
+  hormigon: R('mezclar', 'Hormigón', { cemento: 1, grava: 2 }, { hormigon: 4 }, 3, { fin: { agua: 15 } }), hormigon_h: R('mezclar', 'Hormigón de arena', { cemento: 1, arena: 2 }, { hormigon: 3 }, 3, { fin: { agua: 15 } }),
+
+  componente: R('ensamblar', 'Componente mecánico', { engranaje: 1, p_hierro: 1, tubo: 1 }, { componente: 1 }, 3, { hand: 1 }), repuesto: R('ensamblar', 'Repuestos', { engranaje: 1, p_hierro: 1 }, { repuesto: 2 }, 3, { hand: 1 }),
+  circuito: R('ensamblar', 'Circuito', { cable: 3, vidrio: 1 }, { circuito: 1 }, 3, { hand: 1 }), explosivo: R('ensamblar', 'Carga de voladura', { azufre: 1, carbon: 2 }, { explosivo: 1 }, 3, { hand: 1 }), sonda: R('ensamblar', 'Sonda geológica', { componente: 1, cable: 2 }, { sonda: 1 }, 4, { hand: 1 }), dron_r: R('ensamblar', 'Dron de reconocimiento', { componente: 1, circuito: 2 }, { dron_r: 1 }, 5, { hand: 1 }),
+  k1: R('ensamblar', 'Muestra geológica', { piedra: 2, l_hierro: 1, l_cobre: 1 }, { k1: 1 }, 5, { hand: 1 }), k2: R('ensamblar', 'Kit metalúrgico', { engranaje: 1, ladrillo: 1, cable: 2 }, { k2: 1 }, 6, { hand: 1 }), k3: R('ensamblar', 'Kit industrial', { acero: 1, circuito: 1, azufre: 1 }, { k3: 1 }, 8), k4: R('ensamblar', 'Kit avanzado', { procesador: 1, l_titanio: 1, bateria: 1 }, { k4: 2 }, 12), k5: R('ensamblar', 'Kit de frontera', { lente: 1, aleacion: 1, bobina: 1 }, { k5: 2 }, 16),
+
+  procesador: R('microfabricar', 'Procesador', { circuito: 2, cristal: 1, polimero: 1 }, { procesador: 1 }, 6), circuito_e: R('microfabricar', 'Circuito en serie', { cable: 4, vidrio: 1 }, { circuito: 2 }, 3), bateria: R('microfabricar', 'Batería de litio', { litio_c: 2, l_cobalto: 1, p_hierro: 1 }, { bateria: 1 }, 6),
+  bobina: R('microfabricar', 'Bobina superconductora', { heliolita: 2, cable: 4 }, { bobina: 1 }, 8, { fin: { refrigerante: 10 } }), modulo: R('microfabricar', 'Módulo de control', { procesador: 1, circuito: 2, aleacion: 1 }, { modulo: 1 }, 10),
+
+  acido: R('quimica', 'Ácido sulfúrico', { azufre: 1 }, {}, 2, { fin: { agua: 20 }, fout: { acido: 20 }, pol: 2 }), refrigerante: R('quimica', 'Refrigerante', { niquel_t: 1 }, {}, 3, { fin: { agua_pura: 30 }, fout: { refrigerante: 30 } }), litio: R('quimica', 'Carbonatar litio', { litio: 2 }, { litio_c: 2 }, 4, { fin: { acido: 10 }, fout: { agua_sucia: 8 } }),
+  barra: R('quimica', 'Enriquecer uranio', { uranio: 4, p_acero: 1 }, { barra_u: 1 }, 14, { fin: { acido: 20 }, fout: { agua_sucia: 15 }, pol: 4 }), envasar: R('quimica', 'Envasar combustible', { p_hierro: 1 }, { combustible: 1 }, 2, { fin: { diesel: 20 } }),
+  diesel: R('refinar', 'Craqueo de crudo', {}, {}, 3, { fin: { crudo: 40 }, fout: { diesel: 30 }, by: { azufre: 1 }, pol: 4 }), polimero: R('refinar', 'Polimerización', { carbon: 1 }, { polimero: 2 }, 4, { fin: { crudo: 20 }, pol: 3 }), licuar: R('refinar', 'Licuar carbón', { carbon: 4 }, {}, 4, { fin: { vapor: 30 }, fout: { crudo: 20 }, pol: 4 }),
+  lente: R('cristalizar', 'Lente cristalina', { cristal: 1, vidrio: 2 }, { lente: 1 }, 7, { fin: { refrigerante: 5 } }), cristal: R('cristalizar', 'Cultivar cristal', { arena: 3, cristal: 1 }, { cristal: 2 }, 9, { fin: { acido: 10 } }),
+  compuesto: R('sintetizar', 'Compuesto sintético', { polimero: 2, p_titanio: 1 }, { compuesto: 1 }, 8, { fin: { acido: 10 } }), nucleo: R('sintetizar', 'Núcleo geotrónico', { anomalo: 1, bobina: 2, modulo: 1, lente: 2 }, { nucleo: 1 }, 30, { fin: { refrigerante: 40 } }), reproc: R('sintetizar', 'Reprocesar residuo', { residuo: 2 }, { uranio: 2 }, 12, { fin: { acido: 20 }, by: { escoria: 1 } }),
+  purificar: R('depurar', 'Purificar agua', {}, {}, 2, { fin: { agua: 40 }, fout: { agua_pura: 36 } }), reciclar: R('depurar', 'Tratar agua contaminada', {}, {}, 3, { fin: { agua_sucia: 40 }, fout: { agua: 30 }, by: { arcilla: 1 } }),
+  hervir: R('hervir', 'Generar vapor', {}, {}, 1, { fin: { agua: 60 }, fout: { vapor: 60 } }), madera: R('cultivar', 'Cultivar madera', {}, { madera: 4 }, 12, { fin: { agua: 30 } }),
+};
+export const HAND = Object.keys(RECIPES).filter(k => RECIPES[k].hand);

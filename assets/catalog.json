@@ -1,0 +1,1604 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "tile_slate_blob47",
+   "nombre": "Terreno excavable de pizarra",
+   "categoria": "environment/terrain",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/terrain/tile_slate_blob47.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "modulo_x0_y0": {
+     "fila": 0,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x1_y0": {
+     "fila": 1,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x2_y0": {
+     "fila": 2,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x0_y1": {
+     "fila": 3,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x1_y1": {
+     "fila": 4,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x2_y1": {
+     "fila": 5,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x0_y2": {
+     "fila": 6,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x1_y2": {
+     "fila": 7,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    },
+    "modulo_x2_y2": {
+     "fila": 8,
+     "frames": 47,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Roca excavable. Columna = pieza según vecinos; fila = posición en el módulo 3x3",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "conexion": "blob47",
+   "huella_tiles": [
+    1,
+    1
+   ]
+  },
+  {
+   "id": "bg_slate_wall",
+   "nombre": "Pared de fondo de pizarra",
+   "categoria": "environment/terrain",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/terrain/bg_slate_wall.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    96,
+    96
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "base": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Fondo lejano que se repite en ambos ejes",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "mosaico": "xy"
+  },
+  {
+   "id": "bg_slate_mid",
+   "nombre": "Columnas y arcos de pizarra",
+   "categoria": "environment/terrain",
+   "origen": "encargo",
+   "prioridad": "P1",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/terrain/bg_slate_mid.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    64,
+    96
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "piezas": {
+     "fila": 0,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Capa media con paralaje: tramo de columna, base y saliente de techo",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "piezas": [
+    "columna",
+    "base",
+    "techo"
+   ],
+   "mosaico": "parcial"
+  },
+  {
+   "id": "tile_crack_overlay",
+   "nombre": "Grietas de excavación",
+   "categoria": "environment/terrain",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/terrain/tile_crack_overlay.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "pasos": {
+     "fila": 0,
+     "frames": 4,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Se superpone a cualquier roca según el avance de la excavación",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "deco_slate_stalactite",
+   "nombre": "Estalactitas de pizarra",
+   "categoria": "environment/caves",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/caves/deco_slate_stalactite.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    32
+   ],
+   "anclaje": [
+    8,
+    0
+   ],
+   "animaciones": {
+    "variantes": {
+     "fila": 0,
+     "frames": 4,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Cuelga del techo; solapar 3 px con la roca",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "deco_slate_stalagmite",
+   "nombre": "Estalagmitas de pizarra",
+   "categoria": "environment/caves",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/caves/deco_slate_stalagmite.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    32
+   ],
+   "anclaje": [
+    8,
+    32
+   ],
+   "animaciones": {
+    "variantes": {
+     "fila": 0,
+     "frames": 4,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Crece del suelo; solapar 2 px con la roca",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "deco_moss_overlay",
+   "nombre": "Musgo colgante",
+   "categoria": "environment/decorations",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/decorations/deco_moss_overlay.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    2
+   ],
+   "animaciones": {
+    "izquierda": {
+     "fila": 0,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    },
+    "centro": {
+     "fila": 1,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    },
+    "derecha": {
+     "fila": 2,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Se superpone al tile con aire encima, 2 px más arriba. Columna = x % 3",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "deco_slate_rocks",
+   "nombre": "Rocas desprendidas de pizarra",
+   "categoria": "environment/decorations",
+   "origen": "encargo",
+   "prioridad": "P1",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/decorations/deco_slate_rocks.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    15
+   ],
+   "animaciones": {
+    "variantes": {
+     "fila": 0,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Restos en el suelo",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false
+  },
+  {
+   "id": "deco_slate_formation",
+   "nombre": "Lajas de pizarra",
+   "categoria": "environment/caves",
+   "origen": "encargo",
+   "prioridad": "P1",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/caves/deco_slate_formation.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    32,
+    32
+   ],
+   "anclaje": [
+    16,
+    32
+   ],
+   "animaciones": {
+    "variantes": {
+     "fila": 0,
+     "frames": 2,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Formación propia del estrato",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false
+  },
+  {
+   "id": "deco_crystal_glow",
+   "nombre": "Cristales luminosos",
+   "categoria": "environment/caves",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/caves/deco_crystal_glow.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    32,
+    32
+   ],
+   "anclaje": [
+    16,
+    29
+   ],
+   "animaciones": {
+    "base": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Fuente de luz natural de la pizarra",
+   "generador": "tools/art/generators/slate.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/environment/caves/deco_crystal_glow_emissive.png"
+  },
+  {
+   "id": "ore_iron",
+   "nombre": "Yacimiento de hierro",
+   "categoria": "environment/minerals",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/minerals/ore_iron.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    32,
+    32
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "lleno": {
+     "fila": 0,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    },
+    "parcial": {
+     "fila": 1,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    },
+    "agotado": {
+     "fila": 2,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Se superpone a 2x2 tiles de roca. Columna = variación",
+   "generador": "tools/art/generators/iron.py",
+   "alfa_parcial": false,
+   "huella_tiles": [
+    2,
+    2
+   ],
+   "estados": [
+    "lleno",
+    "parcial",
+    "agotado"
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "item_iron_raw",
+   "nombre": "Hierro en bruto",
+   "categoria": "environment/minerals",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/minerals/item_iron_raw.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    8
+   ],
+   "animaciones": {
+    "base": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Objeto en el mundo y sobre la cinta",
+   "generador": "tools/art/generators/iron.py",
+   "alfa_parcial": false
+  },
+  {
+   "id": "item_iron_crushed",
+   "nombre": "Hierro triturado",
+   "categoria": "environment/minerals",
+   "origen": "encargo",
+   "prioridad": "P1",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/minerals/item_iron_crushed.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    8
+   ],
+   "animaciones": {
+    "base": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Salida de la trituradora",
+   "generador": "tools/art/generators/iron.py",
+   "alfa_parcial": false
+  },
+  {
+   "id": "item_iron_processed",
+   "nombre": "Lingote de hierro",
+   "categoria": "environment/minerals",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/environment/minerals/item_iron_processed.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    8
+   ],
+   "animaciones": {
+    "base": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Hierro procesado",
+   "generador": "tools/art/generators/iron.py",
+   "alfa_parcial": false
+  },
+  {
+   "id": "icon_iron",
+   "nombre": "Iconos de hierro",
+   "categoria": "ui/icons",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/ui/icons/icon_iron.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    8
+   ],
+   "animaciones": {
+    "tipos": {
+     "fila": 0,
+     "frames": 2,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Inventario y recetas: extraído y procesado",
+   "generador": "tools/art/generators/iron.py",
+   "alfa_parcial": false,
+   "piezas": [
+    "extraido",
+    "procesado"
+   ]
+  },
+  {
+   "id": "machine_drill",
+   "nombre": "Taladro",
+   "categoria": "machines/extraction",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/extraction/machine_drill.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    48,
+    64
+   ],
+   "anclaje": [
+    0,
+    64
+   ],
+   "animaciones": {
+    "inactiva": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "activa": {
+     "fila": 1,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "procesando": {
+     "fila": 2,
+     "frames": 6,
+     "ms": 90,
+     "bucle": true
+    },
+    "bloqueada": {
+     "fila": 3,
+     "frames": 2,
+     "ms": 400,
+     "bucle": true
+    },
+    "sin_energia": {
+     "fila": 4,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "danada": {
+     "fila": 5,
+     "frames": 4,
+     "ms": 120,
+     "bucle": true
+    },
+    "mantenimiento": {
+     "fila": 6,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Extrae el mineral del yacimiento que tiene debajo",
+   "generador": "tools/art/generators/machines.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/machines/extraction/machine_drill_emissive.png",
+   "huella_tiles": [
+    3,
+    4
+   ],
+   "estados": [
+    "inactiva",
+    "activa",
+    "procesando",
+    "bloqueada",
+    "sin_energia",
+    "danada",
+    "mantenimiento"
+   ],
+   "direcciones": [
+    "e"
+   ],
+   "puertos": [
+    {
+     "tipo": "entrada",
+     "medio": "energia",
+     "tile": [
+      0,
+      0
+     ],
+     "lado": "n"
+    },
+    {
+     "tipo": "salida",
+     "medio": "solido",
+     "tile": [
+      2,
+      3
+     ],
+     "lado": "e"
+    }
+   ],
+   "dependencias": [
+    "ui_status_lights",
+    "fx_dust_small"
+   ]
+  },
+  {
+   "id": "machine_crusher",
+   "nombre": "Trituradora",
+   "categoria": "machines/processing",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/processing/machine_crusher.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    48,
+    48
+   ],
+   "anclaje": [
+    0,
+    48
+   ],
+   "animaciones": {
+    "inactiva": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "activa": {
+     "fila": 1,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "procesando": {
+     "fila": 2,
+     "frames": 6,
+     "ms": 90,
+     "bucle": true
+    },
+    "bloqueada": {
+     "fila": 3,
+     "frames": 2,
+     "ms": 400,
+     "bucle": true
+    },
+    "sin_energia": {
+     "fila": 4,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "danada": {
+     "fila": 5,
+     "frames": 4,
+     "ms": 120,
+     "bucle": true
+    },
+    "mantenimiento": {
+     "fila": 6,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Convierte mineral en bruto en mineral triturado",
+   "generador": "tools/art/generators/machines.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/machines/processing/machine_crusher_emissive.png",
+   "huella_tiles": [
+    3,
+    3
+   ],
+   "estados": [
+    "inactiva",
+    "activa",
+    "procesando",
+    "bloqueada",
+    "sin_energia",
+    "danada",
+    "mantenimiento"
+   ],
+   "direcciones": [
+    "e"
+   ],
+   "puertos": [
+    {
+     "tipo": "entrada",
+     "medio": "solido",
+     "tile": [
+      1,
+      0
+     ],
+     "lado": "n"
+    },
+    {
+     "tipo": "salida",
+     "medio": "solido",
+     "tile": [
+      2,
+      2
+     ],
+     "lado": "e"
+    },
+    {
+     "tipo": "entrada",
+     "medio": "energia",
+     "tile": [
+      2,
+      0
+     ],
+     "lado": "n"
+    }
+   ],
+   "dependencias": [
+    "ui_status_lights",
+    "fx_dust_small",
+    "fx_sparks"
+   ]
+  },
+  {
+   "id": "power_generator",
+   "nombre": "Generador",
+   "categoria": "machines/energy",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/energy/power_generator.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    48,
+    48
+   ],
+   "anclaje": [
+    0,
+    48
+   ],
+   "animaciones": {
+    "inactiva": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "activa": {
+     "fila": 1,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "procesando": {
+     "fila": 2,
+     "frames": 6,
+     "ms": 90,
+     "bucle": true
+    },
+    "bloqueada": {
+     "fila": 3,
+     "frames": 2,
+     "ms": 400,
+     "bucle": true
+    },
+    "sin_energia": {
+     "fila": 4,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "danada": {
+     "fila": 5,
+     "frames": 4,
+     "ms": 120,
+     "bucle": true
+    },
+    "mantenimiento": {
+     "fila": 6,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Quema combustible y alimenta la red",
+   "generador": "tools/art/generators/machines.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/machines/energy/power_generator_emissive.png",
+   "huella_tiles": [
+    3,
+    3
+   ],
+   "estados": [
+    "inactiva",
+    "activa",
+    "procesando",
+    "bloqueada",
+    "sin_energia",
+    "danada",
+    "mantenimiento"
+   ],
+   "direcciones": [
+    "e"
+   ],
+   "puertos": [
+    {
+     "tipo": "entrada",
+     "medio": "solido",
+     "tile": [
+      0,
+      2
+     ],
+     "lado": "w"
+    },
+    {
+     "tipo": "salida",
+     "medio": "energia",
+     "tile": [
+      2,
+      0
+     ],
+     "lado": "n"
+    }
+   ],
+   "dependencias": [
+    "ui_status_lights"
+   ]
+  },
+  {
+   "id": "ui_status_lights",
+   "nombre": "Iconos de estado de máquina",
+   "categoria": "ui/icons",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/ui/icons/ui_status_lights.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    10,
+    10
+   ],
+   "anclaje": [
+    5,
+    10
+   ],
+   "animaciones": {
+    "inactiva": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "activa": {
+     "fila": 1,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "procesando": {
+     "fila": 2,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "bloqueada": {
+     "fila": 3,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "sin_energia": {
+     "fila": 4,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "danada": {
+     "fila": 5,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    },
+    "mantenimiento": {
+     "fila": 6,
+     "frames": 2,
+     "ms": 500,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Flota sobre la máquina. Dibujo de 8x8 con 1 px de contorno",
+   "generador": "tools/art/generators/machines.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "belt_basic_straight",
+   "nombre": "Cinta recta",
+   "categoria": "logistics/conveyors",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/logistics/conveyors/belt_basic_straight.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "e": {
+     "fila": 0,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "w": {
+     "fila": 1,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "n_carga_o": {
+     "fila": 2,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "n_carga_e": {
+     "fila": 3,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "s_carga_o": {
+     "fila": 4,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "s_carga_e": {
+     "fila": 5,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Tramo recto. La superficie de carga está a 5 px del borde; los verticales tienen carga a un lado",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "direcciones": [
+    "n",
+    "e",
+    "s",
+    "w"
+   ],
+   "velocidad_px_por_frame": 1,
+   "huella_tiles": [
+    1,
+    1
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "belt_basic_curve",
+   "nombre": "Cinta curva",
+   "categoria": "logistics/conveyors",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/logistics/conveyors/belt_basic_curve.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "e_n": {
+     "fila": 0,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "s_w": {
+     "fila": 1,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "w_n": {
+     "fila": 2,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "s_e": {
+     "fila": 3,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "e_s": {
+     "fila": 4,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "n_w": {
+     "fila": 5,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "w_s": {
+     "fila": 6,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "n_e": {
+     "fila": 7,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Giro entre horizontal y vertical. Nombre = dirección de entrada y de salida",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "velocidad_px_por_frame": 1,
+   "huella_tiles": [
+    1,
+    1
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "belt_basic_end",
+   "nombre": "Inicio y final de cinta",
+   "categoria": "logistics/conveyors",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/logistics/conveyors/belt_basic_end.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "lado_e_avanza_e": {
+     "fila": 0,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "lado_e_avanza_w": {
+     "fila": 1,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "lado_w_avanza_e": {
+     "fila": 2,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    },
+    "lado_w_avanza_w": {
+     "fila": 3,
+     "frames": 8,
+     "ms": 80,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Tambor de cabeza a cada lado, para ambos sentidos",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "velocidad_px_por_frame": 1,
+   "huella_tiles": [
+    1,
+    1
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "belt_support",
+   "nombre": "Soporte de cinta",
+   "categoria": "logistics/conveyors",
+   "origen": "presentación",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/logistics/conveyors/belt_support.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "piezas": {
+     "fila": 0,
+     "frames": 3,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Pata, ménsula y tramo de columna",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "piezas": [
+    "pata",
+    "mensula",
+    "tramo"
+   ],
+   "huella_tiles": [
+    1,
+    1
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "power_cable",
+   "nombre": "Cable fijo",
+   "categoria": "machines/energy",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/energy/power_cable.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "sin_corriente": {
+     "fila": 0,
+     "frames": 17,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente_0": {
+     "fila": 1,
+     "frames": 17,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente_1": {
+     "fila": 2,
+     "frames": 17,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente_2": {
+     "fila": 3,
+     "frames": 17,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente_3": {
+     "fila": 4,
+     "frames": 17,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Columna = conexión (n + 2e + 4s + 8o; 16 = cruce). Con corriente, alternar las filas 1 a 4 cada 120 ms",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/machines/energy/power_cable_emissive.png",
+   "conexion": "redes16",
+   "huella_tiles": [
+    1,
+    1
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "power_cable_hanging",
+   "nombre": "Cable tendido",
+   "categoria": "machines/energy",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/energy/power_cable_hanging.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    14,
+    2
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "sin_corriente": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente": {
+     "fila": 1,
+     "frames": 7,
+     "ms": 80,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Textura que se repite sobre y = y0 + (y1 - y0) t + 4 flecha t (1 - t), redondeada a píxel. Flecha = 12 % de la distancia",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  },
+  {
+   "id": "power_pole",
+   "nombre": "Poste eléctrico",
+   "categoria": "machines/energy",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/machines/energy/power_pole.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    48
+   ],
+   "anclaje": [
+    0,
+    48
+   ],
+   "animaciones": {
+    "sin_corriente": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "corriente": {
+     "fila": 1,
+     "frames": 2,
+     "ms": 400,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Sostiene cables tendidos; aisladores en (2, 4) y (13, 4)",
+   "generador": "tools/art/generators/logistics.py",
+   "alfa_parcial": false,
+   "huella_tiles": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "player_idle",
+   "nombre": "Minero, reposo",
+   "categoria": "characters/player",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/characters/player/player_idle.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    32,
+    32
+   ],
+   "anclaje": [
+    16,
+    32
+   ],
+   "animaciones": {
+    "reposo": {
+     "fila": 0,
+     "frames": 4,
+     "ms": 250,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Personaje principal quieto. Mira a la derecha",
+   "generador": "tools/art/generators/player.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/characters/player/player_idle_emissive.png",
+   "direcciones": [
+    "e"
+   ]
+  },
+  {
+   "id": "player_run",
+   "nombre": "Minero, movimiento",
+   "categoria": "characters/player",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/characters/player/player_run.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    32,
+    32
+   ],
+   "anclaje": [
+    16,
+    32
+   ],
+   "animaciones": {
+    "correr": {
+     "fila": 0,
+     "frames": 8,
+     "ms": 90,
+     "bucle": true
+    }
+   },
+   "uso_previsto": "Personaje principal en marcha: contacto, apoyo, paso e impulso por cada pierna",
+   "generador": "tools/art/generators/player.py",
+   "alfa_parcial": false,
+   "emisivo": "assets/characters/player/player_run_emissive.png",
+   "direcciones": [
+    "e"
+   ],
+   "var_contorno": 10
+  },
+  {
+   "id": "fx_dust_small",
+   "nombre": "Polvo pequeño",
+   "categoria": "effects/particles",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/effects/particles/fx_dust_small.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    15
+   ],
+   "animaciones": {
+    "emision": {
+     "fila": 0,
+     "frames": 6,
+     "ms": 70,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Taladro, pisadas y caída de material",
+   "generador": "tools/art/generators/fx.py",
+   "alfa_parcial": false,
+   "var_contorno": 16
+  },
+  {
+   "id": "fx_sparks",
+   "nombre": "Chispas",
+   "categoria": "effects/particles",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/effects/particles/fx_sparks.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    16,
+    16
+   ],
+   "anclaje": [
+    8,
+    13
+   ],
+   "animaciones": {
+    "emision": {
+     "fila": 0,
+     "frames": 6,
+     "ms": 60,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Daño, soldadura y roce de metal",
+   "generador": "tools/art/generators/fx.py",
+   "alfa_parcial": false,
+   "var_contorno": 16,
+   "emisivo_total": true
+  },
+  {
+   "id": "ui_window",
+   "nombre": "Ventana",
+   "categoria": "ui/panels",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/ui/panels/ui_window.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    24,
+    24
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "normal": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "con_titulo": {
+     "fila": 1,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Panel de 9 cortes. Con título: margen superior de 10 px",
+   "generador": "tools/art/generators/ui.py",
+   "alfa_parcial": false,
+   "cortes": {
+    "normal": [
+     6,
+     6,
+     6,
+     6
+    ],
+    "con_titulo": [
+     6,
+     10,
+     6,
+     6
+    ]
+   },
+   "mosaico": "tile"
+  },
+  {
+   "id": "ui_button",
+   "nombre": "Botón",
+   "categoria": "ui/buttons",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/ui/buttons/ui_button.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    24,
+    16
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "normal": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "senalado": {
+     "fila": 1,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "pulsado": {
+     "fila": 2,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "desactivado": {
+     "fila": 3,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "foco": {
+     "fila": 4,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Botón de 9 cortes. Al pulsar, el contenido baja 1 px",
+   "generador": "tools/art/generators/ui.py",
+   "alfa_parcial": false,
+   "cortes": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "mosaico": "tile"
+  },
+  {
+   "id": "ui_slot",
+   "nombre": "Ranura de inventario",
+   "categoria": "ui/panels",
+   "origen": "encargo",
+   "prioridad": "P0",
+   "estado_produccion": "terminado",
+   "ruta": "assets/ui/panels/ui_slot.png",
+   "formato": "PNG RGBA",
+   "frame": [
+    20,
+    20
+   ],
+   "anclaje": [
+    0,
+    0
+   ],
+   "animaciones": {
+    "normal": {
+     "fila": 0,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "senalada": {
+     "fila": 1,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "seleccionada": {
+     "fila": 2,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    },
+    "bloqueada": {
+     "fila": 3,
+     "frames": 1,
+     "ms": 0,
+     "bucle": false
+    }
+   },
+   "uso_previsto": "Contiene un icono de 16x16 en (2, 2)",
+   "generador": "tools/art/generators/ui.py",
+   "alfa_parcial": false,
+   "mosaico": "tile"
+  }
+ ],
+ "paquetes_derivados": [
+  {
+   "ruta": "assets/tilesets/tileset_slate.png",
+   "datos": "assets/tilesets/tileset_slate.json",
+   "origen": "tile_slate_blob47"
+  }
+ ]
+}

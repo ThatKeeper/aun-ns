@@ -1,0 +1,24 @@
+{
+ "nombre": "Mina - paleta maestra",
+ "version": 2,
+ "rampas": {
+  "carbon":  {"uso": "Carbón, goma, vacío y fondos de interfaz", "tonos": ["#0d0f1a","#1c2030","#343a4d","#5a6278"]},
+  "soil":    {"uso": "Estrato 1, manto de tierra; madera", "tonos": ["#2a1e2e","#4a3340","#765049","#a87a5c","#d6ad80"]},
+  "slate":   {"uso": "Estrato 2, pizarra", "tonos": ["#141d33","#22334f","#375372","#5a7f98","#98bcc0"]},
+  "karst":   {"uso": "Estrato 3, karst inundado; cardenillo", "tonos": ["#0f2631","#1a4249","#2f685f","#5c9678","#a8c995"]},
+  "basalt":  {"uso": "Estrato 4, basalto termal", "tonos": ["#1e1533","#36234f","#573a6b","#855a86","#bf8fa3"]},
+  "steel":   {"uso": "Metal estructural", "tonos": ["#242738","#3f4356","#636778","#8e9099","#bdbcb8","#ece6d6"]},
+  "paint":   {"uso": "Pintura ocre industrial y óxido", "tonos": ["#4f2320","#8f4422","#cf7a26","#f0b04a"]},
+  "copper":  {"uso": "Cobre", "tonos": ["#5a1a35","#a83a45","#e87058","#ffbd94"]},
+  "sand":    {"uso": "Arena, hormigón, tela", "tonos": ["#5a4a48","#8f7a62","#c4ad82","#ecdcae"]},
+  "water":   {"uso": "Agua, vidrio", "tonos": ["#0f3557","#176a8a","#2fa7ad","#9ce6d3"]},
+  "crystal": {"uso": "Cristal", "tonos": ["#471a73","#8a2fb8","#d85fe0","#ffc0f5"]},
+  "moss":    {"uso": "Musgo, hongos, azufre", "tonos": ["#1c3b33","#35703f","#64963f","#a9c65a"]},
+  "flame":   {"uso": "Luz de lámpara y horno", "tonos": ["#e0531f","#ff9a3c","#ffd166","#fff3c4"]},
+  "energy":  {"uso": "RESERVADO: energía", "tonos": ["#0f7ff0","#2be0ff"]},
+  "ok":      {"uso": "RESERVADO: correcto", "tonos": ["#2fd07a"]},
+  "warn":    {"uso": "RESERVADO: advertencia", "tonos": ["#ffe62e"]},
+  "danger":  {"uso": "RESERVADO: peligro", "tonos": ["#ff3352"]},
+  "select":  {"uso": "RESERVADO: selección y texto", "tonos": ["#ffffff"]}
+ }
+}
