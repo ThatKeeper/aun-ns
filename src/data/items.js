@@ -26,7 +26,7 @@ export const FLUIDS = {
 };
 // Dureza: nivel mínimo de herramienta. rate: ritmo relativo de excavación.
 export const ORE = {
-  carbon: { h: 1 }, hierro: { h: 1 }, cobre: { h: 1 }, arcilla: { h: 1 }, caliza: { h: 1 }, azufre: { h: 2 }, fosil: { h: 2 }, cristal: { h: 2 }, niquel: { h: 2 }, titanio: { h: 3 }, litio: { h: 2 }, cobalto: { h: 3 }, tungsteno: { h: 4 }, uranio: { h: 4 }, heliolita: { h: 5 }, anomalo: { h: 3 },
+  carbon: { h: 1 }, hierro: { h: 1 }, cobre: { h: 1 }, arcilla: { h: 1 }, caliza: { h: 1 }, azufre: { h: 2 }, fosil: { h: 2 }, cristal: { h: 2 }, niquel: { h: 2 }, titanio: { h: 3 }, litio: { h: 2 }, cobalto: { h: 3 }, tungsteno: { h: 4 }, uranio: { h: 4 }, heliolita: { h: 4 }, anomalo: { h: 3 },
 };
 export const OREK = [null, ...Object.keys(ORE)];
 export const MATS = [

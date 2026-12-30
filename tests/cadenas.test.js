@@ -9,7 +9,7 @@ test('conservación de materia: lo extraído está en algún sitio', () => {
   let n = inv(c, 'hierro'); for (const b of g.list) { n += b.out[0].hierro || 0; if (b.it) n += b.n; } assert.equal(n, g.res.mined);
 });
 test('taladro bloqueado cuando la salida no tiene hueco y se recupera', () => {
-  const g = arena(); ore(g, 699, 92, 8, 9, 'cobre'); const d = put(g, 'taladro', 700, 88); plant(g, 690, 92); put(g, 'poste', 699, 89); run(g, 40); assert.equal(d.st, 3); const m = g.res.mined; run(g, 10); assert.equal(g.res.mined, m); line(g, 703, 705, 91); put(g, 'cofre', 706, 90); run(g, 5); assert.equal(d.st, 2); assert.ok(g.res.mined > m);
+  const g = arena(); ore(g, 699, 92, 8, 9, 'cobre'); const d = put(g, 'taladro', 700, 88); plant(g, 690, 92); put(g, 'poste', 699, 89); run(g, 120); assert.equal(d.st, 3); const m = g.res.mined; run(g, 10); assert.equal(g.res.mined, m); line(g, 703, 705, 91); put(g, 'cofre', 706, 90); run(g, 25); assert.equal(d.st, 2); assert.ok(g.res.mined > m);
 });
 test('lavado con agua, desagüe obligatorio y reciclaje', () => {
   const g = arena(); for (let x = 660; x < 671; x++) for (let y = 92; y < 96; y++) { const i = y * 1600 + x; g.world.mat[i] = 0; g.world.flv[i] = 8; g.world.fty[i] = 1; }

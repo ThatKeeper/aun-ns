@@ -1,0 +1,4 @@
+// Servidor estático para desarrollo: node tools/serve.mjs [puerto]
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
+const root = join(import.meta.dirname, '..'), port = +(process.argv[2] || 5173), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.woff2': 'font/woff2' };
+createServer(async (q, r) => { const p = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname)); try { const f = join(root, p === '/' ? 'index.html' : p); if (!f.startsWith(root)) throw 0; r.writeHead(200, { 'content-type': (T[extname(f)] || 'application/octet-stream') + '; charset=utf-8', 'cache-control': 'no-store' }); r.end(await readFile(f)); } catch { r.writeHead(404); r.end('No encontrado'); } }).listen(port, () => console.log(`ESTRATO en http://localhost:${port}`));

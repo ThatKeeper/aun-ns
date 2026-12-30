@@ -1,0 +1,5 @@
+// Empaqueta el juego en un único HTML sin dependencias externas: dist/estrato.html
+import { build } from 'esbuild'; import { mkdir, readFile, writeFile } from 'node:fs/promises'; import { join } from 'node:path';
+const R = join(import.meta.dirname, '..'), js = await build({ entryPoints: [join(R, 'src/main.js')], bundle: true, format: 'esm', target: 'es2022', minify: true, write: false, legalComments: 'none' }), css = await build({ entryPoints: [join(R, 'src/ui/style.css')], bundle: true, minify: true, write: false, loader: { '.woff2': 'dataurl' } });
+const code = js.outputFiles[0].text.replaceAll('</script', '<\\/script'), html = (await readFile(join(R, 'index.html'), 'utf8')).replace('</head>', () => `<style>${css.outputFiles[0].text}</style>\n</head>`).replace(/<script type="module"[^>]*><\/script>/, () => `<script>globalThis.__ESTRATO_PACK__=1</script>\n<script type="module">${code}</script>`);
+await mkdir(join(R, 'dist'), { recursive: true }); await writeFile(join(R, 'dist/estrato.html'), html); console.log(`dist/estrato.html ${(html.length / 1048576).toFixed(2)} MB`);

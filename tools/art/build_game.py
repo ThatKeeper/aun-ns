@@ -45,6 +45,16 @@ SPR = {}          # nombre -> {fila: [imagenes]}
 def add(n, rows): SPR[n] = rows if isinstance(rows, dict) else {"_": rows}
 
 
+def mini(im):
+    """Versión de 8x8 para cintas: mayoría de cada bloque de 2x2, con preferencia por el tono del píxel iluminado."""
+    o = Image.new("RGBA", (8, 8)); q = im.load(); r = o.load()
+    for y in range(8):
+        for x in range(8):
+            v = [q[x * 2 + i, y * 2 + j] for j in (0, 1) for i in (0, 1)]; v = [p[0] for p in v if p[3]]
+            if len(v) >= 2: r[x, y] = (max(v, key=lambda c: (v.count(c), c)), 0, 0, 255)
+    return o
+
+
 def collect():
     for m in T.MATS:
         add(f"t_{m}", [idx(c) for c in T.blob(m)]); 
@@ -60,7 +70,7 @@ def collect():
     add("crystal_glow", png("environment/caves/deco_crystal_glow.png", 32, 32)[0])
     for k in list(I.ORES) + ["cristal"]:
         add(f"o_{k}", [idx(I.ore32(k, v, p)) for p in (0, 1) for v in (0, 1)]); add(f"p_{k}", [idx(I.ore16(k, v, p)) for p in (0, 1) for v in (0, 1)])
-    for k, f in I.ITEMS.items(): add(f"i_{k}", [idx(f())])
+    for k, f in I.ITEMS.items(): im = idx(f()); add(f"i_{k}", [im]); add(f"j_{k}", [mini(im)])
     names = [s[0] for s in STATES]
     for k, (w, h, d) in {**B.PACK, **B.REG}.items():
         add(f"b_{k}", {n: [idx(d(n, f)) for f in range(q)] for n, q, _ in STATES}); print("·", k, end=" ", flush=True)

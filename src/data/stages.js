@@ -5,8 +5,8 @@ export const STAGES = [
   { n: 'Tierra firme', d: 'Pica a mano, funde tus primeros lingotes y pon en marcha la primera extracción.', pay: 60, o: [
     ['Reúne 20 de mineral de hierro', g => g.tot.hierro || 0, 20, 'Los puntos cálidos bajo tierra al este de la Central son hierro. Mantén pulsado el ratón para picar.'],
     ['Construye un perforador a carbón', has('perforador'), 1, 'Está en Extracción. Colócalo sobre la veta de hierro y dale carbón.'],
-    ['Funde 10 lingotes en un horno', g => made('fe')(g) + made('cu')(g), 10, 'El horno necesita mineral y combustible. Ábrelo con E para cargarlo.'],
-    ['Alimenta un laboratorio con un generador', working('laboratorio'), 1, 'Generador, poste y laboratorio a menos de 6 casillas. Fabrica muestras geológicas en Inventario.'],
+    ['Funde 10 lingotes en un horno', g => made('fe')(g) + made('cu')(g), 10, 'El horno pide piedra y arcilla, que está a 43 casillas al oeste. Cárgalo con mineral y carbón: haz clic en él o acércate y pulsa E.'],
+    ['Alimenta un laboratorio con un generador', working('laboratorio'), 1, 'Generador, poste y laboratorio a menos de 6 casillas. El vidrio sale de fundir arena: hay de sobra en la orilla del lago, a 75 casillas al oeste. Las muestras se fabrican en Inventario.'],
     ['Investiga las cintas transportadoras', tech('cintas'), 1, 'Elige la investigación en Árbol técnico.']] },
   { n: 'Automatización básica', d: 'Que el mineral llegue solo al horno y las piezas salgan sin tocarlas.', pay: 200, o: [
     ['Tiende 20 casillas de cinta', has('cinta', 'cinta_r', 'cinta_p'), 20, 'Arrastra con la cinta seleccionada. R cambia la dirección inicial.'],

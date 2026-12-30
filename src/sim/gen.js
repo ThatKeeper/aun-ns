@@ -95,6 +95,7 @@ export function* generate(seed) {
   for (const [cx, hw, dp] of [[712, 13, 7], [968, 15, 8], [420, 10, 6], [130, 15, 8], [1345, 12, 6]]) {                            // lagos de superficie
     const top = Math.max(...Array.from({ length: hw * 2 + 3 }, (_, i) => surf[cx - hw - 1 + i])); const t = cx === 1345 ? 2 : 1;
     for (let x = cx - hw - 1; x <= cx + hw + 1; x++) { for (let y = Math.min(surf[x], top); y < top; y++) mat[y * W + x] = 0; const e = Math.abs(x - cx) / hw, h = e > 1 ? 0 : Math.max(1, Math.round(dp * Math.sqrt(1 - e * e))); for (let y = top; y < top + h; y++) { const i = y * W + x; mat[i] = 0; ore[i] = 0; if (y > top) { w.flv[i] = 8; w.fty[i] = t; } } surf[x] = Math.max(surf[x], top + h); for (let y = surf[x]; y < surf[x] + 4; y++) mat[y * W + x] ||= t === 2 ? 4 : 1; }
+    if (t === 1) for (let x = cx - hw - 8; x <= cx + hw + 8; x++) for (let y = surf[x]; y < surf[x] + 4; y++) { const i = y * W + x; if (mat[i]) { mat[i] = 5; ore[i] = 0; } }  // orillas de arena: el primer vidrio sale de aquí
   }
   for (let y = 0; y < 26; y++) for (let x = 1454; x <= 1466; x++) { const Y = surf[1460] - 4 + y, i = Y * W + x; if (Math.abs(x - 1460) < 4 - (y > 20 ? 2 : 0) && Y >= surf[x]) { mat[i] = 0; ore[i] = 0; if (y > 6) { w.flv[i] = 8; w.fty[i] = 2; } } }
   yield .88;
@@ -105,7 +106,7 @@ export function* generate(seed) {
   cols.forEach((bx, n) => {
     const deep = [30, 44, 62, 38, 85, 118, 52, 90, 40, 96, 58, 100][n], x = bx + (rs() * 12 | 0), y = surf[x] + deep, kind = n % 4; room(x, y, 24, 9);
     const g = y + 9; if (kind === 0) { S('generador', x + 2, g - 3); S('taladro', x + 7, g - 4); S('trituradora', x + 12, g - 3); S('cofre', x + 17, g - 2, 60); } else if (kind === 1) { S('fundicion', x + 2, g - 3); S('fundicion', x + 7, g - 3); S('almacen', x + 13, g - 3, 50); } else if (kind === 2) { S('caldera', x + 1, g - 3); S('turbina', x + 6, g - 3); S('subestacion', x + 13, g - 3); } else { S('laboratorio', x + 2, g - 3); S('radar', x + 7, g - 4); S('perforadora', x + 13, g - 5); }
-    S('foco', x + 20, g - 1, 100); P('archivo', x + 21, g - 1, { doc: doc++ % 8 }); if (n % 2) P('tecnologia', x + 22, g - 1); w.ruins = (w.ruins || []).concat([{ x: x + 12, y: y + 4 }]);
+    S('foco', x + 20, g - 1, 40); P('archivo', x + 21, g - 1, { doc: doc++ % 8 }); if (n % 2) P('tecnologia', x + 22, g - 1); w.ruins = (w.ruins || []).concat([{ x: x + 12, y: y + 4 }]);
   });
   for (const [cx, dp] of [[815, 150], [1240, 175], [395, 160], [120, 190], [1480, 200], [650, 285], [1000, 295], [1350, 290], [300, 290]]) {
     const x = cx + (rs() * 30 | 0), y = Math.min(H - 14, surf[Math.min(W - 1, x)] + dp); for (let j = -5; j <= 4; j++) for (let i = -8; i <= 8; i++) if (Math.hypot(i / 8, j / 5) < 1) { const k = (y + j) * W + x + i; mat[k] = 0; ore[k] = 0; w.flv[k] = 0; }

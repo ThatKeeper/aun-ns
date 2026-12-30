@@ -20,22 +20,24 @@ export class Machines {
     const L = this.autoList(b); let part = null; for (const k of L) { const R = RECIPES[k]; let ok = true, any = false; for (const i in R.in) { if ((b.inv[i] || 0) < R.in[i]) ok = false; if (b.inv[i]) any = true; } if (ok && any) return b.cur = k; if (any) part ??= k; } return b.cur = part;
   }
   /** ¿Cuánto más admite b del material k? */
-  room(b, k) {
+  room(b, k, hand) {                                                                 // a mano se admite una pila entera; por cinta, solo lo justo para no acaparar
     const d = b.d, kind = d.kind; if (b.c <= 0 && kind !== 'chest' && kind !== 'hq') return 0;
     if (kind === 'chest' || kind === 'hq') return b.only && b.only !== k ? 0 : d.cap - total(b.inv);
     if (kind === 'export') return b.only && b.only !== k ? 0 : d.cap - total(b.inv);
     if (kind === 'station') return b.dest || kind === 'x' ? d.cap - total(b.inv) : 0;
     if (kind === 'lab') return k[0] === 'k' && k.length === 2 ? Math.max(0, 12 - (b.inv[k] || 0)) : 0;
     if (kind === 'workshop') return k === 'repuesto' ? 40 - (b.inv[k] || 0) : 0;
-    let r = 0; if (this.isFuel(b, k)) r = Math.max(0, 10 - (b.fuel?.[k] || 0)); if (d.itemgen && k === d.itemgen[0]) r = 4 - (b.inv[k] || 0);
+    let r = 0; if (this.isFuel(b, k)) r = Math.max(0, (hand ? 40 : 10) - (b.fuel?.[k] || 0)); if (d.itemgen && k === d.itemgen[0]) r = 4 - (b.inv[k] || 0);
     if (kind === 'core') return 0;
-    if (kind === 'craft') { const n = this.needs(b, k); if (n) r = Math.max(r, Math.max(n * 3, 6) - (b.inv[k] || 0)); }
+    if (kind === 'craft') { const n = this.needs(b, k); if (n) r = Math.max(r, (hand ? Math.max(n * 20, 50) : Math.max(n * 3, 6)) - (b.inv[k] || 0)); }
     return Math.max(0, r);
   }
   needs(b, k) { if (b.rec === 'auto') { const L = this.autoList(b); const mix = Object.keys(b.inv); let m = 0; for (const r of L) { const R = RECIPES[r]; if (R.in[k] && (!mix.length || mix.includes(k) || mix.some(q => R.in[q]))) m = Math.max(m, R.in[k]); } return m; } return b.rec ? RECIPES[b.rec].in[k] || 0 : 0; }
-  give(b, k, n) {
-    const r = Math.min(n, this.room(b, k)); if (r <= 0) return 0; const d = b.d; if (this.isFuel(b, k)) { b.fuel ??= {}; add(b.fuel, k, r); } else { add(b.inv, k, r); } return r;
+  give(b, k, n, hand) {
+    const r = Math.min(n, this.room(b, k, hand)); if (r <= 0) return 0; const d = b.d; if (this.isFuel(b, k)) { b.fuel ??= {}; add(b.fuel, k, r); } else { add(b.inv, k, r); } return r;
   }
+  /** Búfer de salida: corto si alguien recoge por un puerto, una pila de 50 si se retira a mano. */
+  buf(b, n) { return this.outs(b).some(o => this.g.at(o.tx, o.ty)) ? n : 50; }
   outs(b) { const d = b.d, L = d.out; if (!L) return []; if (b.oc) return b.oc; return b.oc = L.map(([dx, dy, r]) => { if (b.f) { dx = b.w - 1 - dx; r = r === 0 ? 2 : r === 2 ? 0 : r; } const x = b.x + dx, y = b.y + dy; return { x, y, r, tx: x + DX[r], ty: y + DY[r] }; }); }
   /** Entrega físicamente lo que haya en el búfer del puerto a la cinta o máquina de enfrente. */
   push(b) {
@@ -83,7 +85,7 @@ export class Machines {
   }
   drill(b, dt) {
     const g = this.g, d = b.d, w = g.world; if (!b.tg || g.tick - b.tt > 400) this.targets(b); if (!b.tg.length) { b.why = b.hardT ? 'La veta exige una máquina de más nivel.' : 'Sin mineral al alcance. Mira la zona de extracción al colocarla.'; return [0, 0]; }
-    if (total(b.out[0]) >= 12) { b.why = 'Salida bloqueada: conecta una cinta o un almacén al puerto.'; return [3, 0]; }
+    if (total(b.out[0]) >= this.buf(b, 12)) { b.why = 'Salida bloqueada: conecta una cinta o un almacén al puerto.'; return [3, 0]; }
     const dep = Math.max(0, w.depth(b.x, b.y)); b.want = (d.kw || 0) * (1 + dep / 250); if (d.fuel && !this.burn(b, d.fuel * dt)) { b.why = 'Sin combustible: dale carbón o madera.'; return [4, 0]; }
     const i = b.tg[b.ti % b.tg.length], D = w.deposits[w.dep[i]], k = OREK[w.ore[i]]; if (!k || !w.amt[i]) { b.tg.splice(b.ti % b.tg.length, 1); return [2, b.eff]; }
     const sp = d.rate * b.eff * (1 + g.fx.mine) * (D?.pur || 1) / (1 + dep / 500); b.rate = sp; b.pr += sp * dt; if (b.eff < .02) return [1, 0];
@@ -110,7 +112,7 @@ export class Machines {
     const rk = this.recipeOf(b); if (!rk) { b.why = b.rec === 'auto' ? 'Sin material de entrada.' : 'Elige una receta.'; b.cur = null; return [b.rec === 'auto' ? 1 : 0, 0]; } b.cur = rk; const R = RECIPES[rk];
     for (const f in R.fin || {}) { const c = R.fin[f] * 3; if ((b.fi[f] || 0) < c) b.fi[f] = (b.fi[f] || 0) + g.fluids.take(b, f, c - (b.fi[f] || 0)); }
     if (!(b.pr > 0)) {
-      for (const i in R.out) if ((b.out[0][i] || 0) >= Math.max(6, R.out[i] * 3)) { b.why = `Salida llena de ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; } for (const i in R.by || {}) if ((b.out[1][i] || 0) >= 8) { b.why = `Subproducto sin salida: ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; }
+      for (const i in R.out) if ((b.out[0][i] || 0) >= this.buf(b, Math.max(6, R.out[i] * 3))) { b.why = `Salida llena de ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; } for (const i in R.by || {}) if ((b.out[1][i] || 0) >= this.buf(b, 8)) { b.why = `Subproducto sin salida: ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; }
       for (const f in R.fout || {}) if ((b.fo[f] || 0) >= R.fout[f] * 2) { b.why = `Sin desagüe: ${f.replace('_', ' ')}. Conecta una tubería vacía o un tanque.`; return [3, 0]; }
       for (const i in R.in) if ((b.inv[i] || 0) < R.in[i]) { b.why = `Falta ${ITEMS[i].n.toLowerCase()}.`; return [1, 0]; } for (const f in R.fin || {}) if ((b.fi[f] || 0) < R.fin[f]) { b.why = `Falta ${f.replace('_', ' ')}${(b.fnets || []).some(n => n.dry) ? ': la presión no alcanza esta altura, añade una bomba de refuerzo' : ' por tubería'}.`; return [1, 0]; }
       if (d.fuel && !this.hasFuel(b)) { b.why = 'Sin combustible: dale carbón o madera.'; return [4, 0]; }

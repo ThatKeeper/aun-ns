@@ -15,7 +15,7 @@ export class Power {
     const serv = poles.filter(p => p.d.area); const scell = new Map(); for (const p of serv) { const k = key(p.px, p.py); (scell.get(k) || scell.set(k, []).get(k)).push(p); }
     const best = (cx, cy, hw, hh, side) => { let b = null, bd = 1e9; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const p of scell.get(key(cx + i * 44, cy + j * 44)) || []) { if (side && Math.sign(p.px - cx) !== side) continue; const dx = Math.max(0, Math.abs(p.px - cx) - hw), dy = Math.max(0, Math.abs(p.y + p.h / 2 - cy) - hh - p.h / 2), d = Math.max(dx, dy); if (d <= p.d.area && d < bd) { bd = d; b = p; } } return b; };
     for (const b of g.list) {
-      const k = b.d.kind; if (k === 'pole') continue; b.net = null; b.pole = null; if (!(b.d.kw || k === 'gen' || k === 'bat' || k === 'trans')) continue; const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      const k = b.d.kind; if (k === 'pole') continue; b.net = null; b.pole = null; if (b.ruin || !(b.d.kw || k === 'gen' || k === 'bat' || k === 'trans')) continue; const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
       if (k === 'trans') { const l = best(cx, cy, b.w / 2, b.h / 2, b.f ? 1 : -1), r = best(cx, cy, b.w / 2, b.h / 2, b.f ? -1 : 1); b.na = l?.net || null; b.nb = r?.net || null; b.pole = l; b.pole2 = r; if (b.na && b.nb && b.na !== b.nb) b.na.trans.push(b); continue; }
       const p = best(cx, cy, b.w / 2, b.h / 2); if (!p) continue; b.pole = p; b.net = p.net; (k === 'gen' ? b.net.gens : k === 'bat' ? b.net.bats : b.net.cons).push(b);
     }

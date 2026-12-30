@@ -1,0 +1,28 @@
+// Cartografía: una imagen de una casilla por píxel que se actualiza por chunks y se compone en minimapa y mapa del mundo.
+import { W, H, CS, REGIONS } from '../data/world.js';
+import { OREK, ITEMS } from '../data/items.js';
+import { HEX } from '../render/gl.js';
+const C = h => { const n = parseInt(h.slice(1), 16); return 255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16; };
+const OC = { carbon: '#8b93a8', hierro: '#ff7a45', cobre: '#ffb27a', arcilla: '#c98a6a', caliza: '#e6dcc0', azufre: '#ffe34d', fosil: '#c4ad82', cristal: '#e07cff', niquel: '#b9d08a', titanio: '#d8e2ee', litio: '#ffc2e6', cobalto: '#5f86ff', tungsteno: '#9fb0c4', uranio: '#7dff5a', heliolita: '#5af0c8', anomalo: '#ffffff' };
+export const oreColor = k => OC[k];
+export class Atlas {
+  constructor(g) { this.g = g; this.c = document.createElement('canvas'); this.c.width = W; this.c.height = H; this.x = this.c.getContext('2d'); this.im = this.x.createImageData(W, H); this.px = new Uint32Array(this.im.data.buffer); this.rev = new Float64Array(g.world.rev.length).fill(-1); this.eex = -1; this.ptr = 0; this.M = [0, HEX.soil2, HEX.slate2, HEX.karst2, HEX.basalt2, HEX.sand2, HEX.abyss3].map(h => h ? C(h) : 0); this.O = OREK.map(k => k ? C(OC[k]) : 0); }
+  update(n = 12) {
+    const g = this.g, w = g.world, all = this.eex !== g.eex; if (all && this.ptr === 0) { this.eex = g.eex; this.force = w.rev.length; } let done = 0;
+    for (let k = 0; k < w.rev.length && done < n; k++) { const c = this.ptr; this.ptr = (this.ptr + 1) % w.rev.length; const f = this.force > 0; if (f) this.force--; if (!f && this.rev[c] === w.rev[c]) continue; this.rev[c] = w.rev[c]; done++; const X = c % w.cw * CS, Y = (c / w.cw | 0) * CS; for (let y = Y; y < Math.min(H, Y + CS); y++) for (let x = X; x < Math.min(W, X + CS); x++) { const i = y * W + x; let v = 0; if (g.expl[(y >> 3) * (W >> 3) + (x >> 3)] || w.flag[i] & 4 && w.ore[i]) { const m = w.mat[i]; v = w.ore[i] && w.flag[i] & 4 ? this.O[w.ore[i]] : m ? this.M[m] : w.flv[i] > 2 ? w.fty[i] === 2 ? C('#e0531f') : C('#2fa7ad') : w.flag[i] & 1 ? C('#141826') : C('#6f97a8'); } this.px[i] = v; } }
+    if (done) this.x.putImageData(this.im, 0, 0);
+  }
+  /** Dibuja centrado en (cx, cy) con z píxeles por casilla. o: qué elementos mostrar. */
+  draw(cv, cx, cy, z, o = {}) {
+    const g = this.g, x = cv.getContext('2d'), w = cv.width, h = cv.height, X = v => (v - cx) * z + w / 2, Y = v => (v - cy) * z + h / 2; x.fillStyle = '#07080f'; x.fillRect(0, 0, w, h); x.imageSmoothingEnabled = false; x.drawImage(this.c, X(0), Y(0), W * z, H * z); const s = Math.max(1, z);
+    if (o.reg && z > .3) { x.font = `400 ${Math.max(17, Math.min(26, 14 * z))}px Jersey`; x.fillStyle = '#ece6d6'; x.textAlign = 'center'; const L = { 0: 125, 1: 395, 2: 775, 3: 1155, 4: 1450 }; for (const r in L) if (g.regions.has(+r)) x.fillText(REGIONS[r].n, X(L[r]), Math.max(18, Y(30))); if (g.regions.has(5)) x.fillText(REGIONS[5].n, X(800), Y(230)); if (g.regions.has(6)) x.fillText(REGIONS[6].n, X(800), Y(385)); }
+    if (o.net) { x.strokeStyle = '#ffd34d'; x.lineWidth = Math.max(1, z / 2); x.beginPath(); for (const [p, q] of g.power.edges) { x.moveTo(X(p.px), Y(p.y)); x.lineTo(X(q.px), Y(q.y)); } x.stroke(); }
+    for (const b of g.list) { const k = b.d.kind; if (k === 'belt' || k === 'under') { if (!o.rut) continue; x.fillStyle = '#cf7a26'; } else if (k === 'rail' || k === 'tube') { if (!o.rut) continue; x.fillStyle = '#5cc8c4'; } else if (b.d.layer) continue; else x.fillStyle = b.ruin ? '#8e9099' : b.st >= 3 ? '#ff5a5f' : b.st === 2 ? '#f0b04a' : '#c9a26a'; if (b.ruin && !g.expl[(b.y >> 3) * (W >> 3) + (b.x >> 3)]) continue; x.fillRect(X(b.x), Y(b.y), b.w * z < 1.6 ? 1.6 : b.w * z, b.h * z < 1.6 ? 1.6 : b.h * z); }
+    if (o.rut) { x.strokeStyle = '#5cc8c4'; x.setLineDash([4, 4]); x.beginPath(); for (const a of g.stations) { const b = g.byId.get(a.dest); if (b && a.d.link === 'dron') { x.moveTo(X(a.x), Y(a.y)); x.lineTo(X(b.x), Y(b.y)); } } x.stroke(); x.setLineDash([]); }
+    if (o.zon) for (const q of g.zones) { x.strokeStyle = '#ece6d6'; x.lineWidth = 1.5; x.strokeRect(X(q.x), Y(q.y), q.w * z, q.h * z); x.fillStyle = '#ece6d6'; x.textAlign = 'left'; x.font = '600 13px Barlow'; x.fillText(q.name, X(q.x) + 3, Y(q.y) - 4); }
+    if (o.dep) { x.font = '600 12px Barlow'; x.textAlign = 'center'; for (const d of g.world.deposits) if (d?.seen && d.vol > 0) { if (o.only && d.o !== o.only) continue; const a = X(d.x), b = Y(d.y); if (a < 0 || b < 0 || a > w || b > h) continue; x.strokeStyle = OC[d.o]; x.lineWidth = 2; x.strokeRect(a - 5, b - 5, 10, 10); if (z > 1.6) { x.fillStyle = '#ece6d6'; x.fillText(ITEMS[d.o].n.replace(/^Mineral de (.)/, (_, c) => c.toUpperCase()), a, b - 9); } } }
+    for (const p of g.world.pois) if (g.poiSeen.has(p.id)) { const a = X(p.x), b = Y(p.y); x.fillStyle = g.poiUsed.has(p.id) ? '#8e9099' : p.t === 'monolito' ? '#5af0c8' : '#ffd34d'; x.save(); x.translate(a, b); x.rotate(.785); x.fillRect(-4, -4, 8, 8); x.restore(); }
+    for (const m of g.markers) { const a = X(m.x), b = Y(m.y); x.fillStyle = m.c || '#ff5a5f'; x.fillRect(a - 1, b - 14, 2, 14); x.fillRect(a, b - 14, 10, 7); if (o.reg) { x.font = '600 13px Barlow'; x.textAlign = 'left'; x.fillStyle = '#ece6d6'; x.fillText(m.n, a + 13, b - 7); } }
+    for (const e of g.ents) if (e.k === 'recon') { x.fillStyle = '#5cc8c4'; x.fillRect(X(e.x) - 2, Y(e.y) - 2, 5, 5); } const P = g.player; x.fillStyle = '#07080f'; x.fillRect(X(P.x) - 4, Y(P.y) - 6, 8, 8); x.fillStyle = '#ffffff'; x.fillRect(X(P.x) - 3, Y(P.y) - 5, 6, 6); void s; if (o.view) { x.strokeStyle = '#ece6d6aa'; x.lineWidth = 1; x.strokeRect(X(o.view[0]), Y(o.view[1]), o.view[2] * z, o.view[3] * z); }
+  }
+}

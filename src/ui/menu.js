@@ -1,0 +1,18 @@
+// Menú principal: partidas guardadas, nueva partida e importación.
+import { h, btn, clock } from './dom.js';
+import { STAGES } from '../data/stages.js';
+import { HEX } from '../render/gl.js';
+import * as DB from '../storage.js';
+export async function menu(app) {
+  const U = app.ui, R = U.roots.menu, el = document.getElementById('menu'); el.className = 'on'; let list = await DB.list(), view = 'main', f = { seed: 1 + (Math.random() * 999999 | 0), free: false, name: `Yacimiento ${list.length + 1}` }, p = -1, err = '';
+  const run = async fn => { p = 0; err = ''; draw(); try { await fn(v => { p = v; draw(); }); R.render(null); U.now(); } catch (e) { console.error(e); err = e.message; p = -1; draw(); } }, ago = t => { const s = (Date.now() - t) / 1000; return s < 90 ? 'hace un momento' : s < 86400 ? `hace ${clock(s)}` : new Date(t).toLocaleDateString('es'); };
+  const file = () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.sav,.txt,.json'; i.onchange = async () => { if (i.files[0]) { const t = await i.files[0].text(); run(on => app.importSave(t, on)); } }; i.click(); };
+  function draw() {
+    if (p >= 0) return R.render(h('div', { class: 'load win' }, h('h2', { style: 'margin-bottom:8px' }, 'Abriendo el corte'), h('div', { class: 'bar' }, h('i', { style: `width:${p * 100}%` }))));
+    R.render(h('div', { class: 'mn' }, h('h1', {}, 'Estrato'), h('div', { class: 'strata', 'aria-hidden': 'true' }, ['soil2', 'slate3', 'karst3', 'basalt2', 'abyss3'].map((k, i) => h('i', { style: `background:${HEX[k]};width:${100 - i * 11}%` }))), err ? h('p', { class: 'da', role: 'alert' }, err) : null,
+      view === 'main' ? [h('p', {}, 'Reabre un yacimiento abandonado, llena el corte de máquinas y baja hasta donde la Compañía se detuvo.'), list[0] && !list[0].bad ? btn(`Continuar ${list[0].name}`, () => run(on => app.loadGame(list[0].id, on))) : null, btn('Nueva partida', () => { view = 'new'; draw(); }), list.length ? btn(`Partidas guardadas (${list.length})`, () => { view = 'load'; draw(); }, { cls: 'q' }) : null, btn('Importar desde archivo', file, { cls: 'q' })]
+      : view === 'new' ? [h('label', { style: 'display:block;margin-bottom:8px' }, 'Nombre', h('input', { type: 'text', maxlength: 28, value: f.name, oninput: e => { f.name = e.target.value; } })), h('label', { style: 'display:block;margin-bottom:8px' }, 'Semilla del terreno', h('input', { type: 'text', inputmode: 'numeric', value: f.seed, oninput: e => { f.seed = Math.max(1, parseInt(e.target.value.replace(/\D/g, '')) % 1e9 || 1); } })), h('label', { class: 'row', style: 'margin:10px 0' }, h('input', { type: 'checkbox', checked: f.free, onchange: e => { f.free = e.target.checked; } }), h('span', {}, 'Modo libre: todo investigado y sin costes de construcción')), btn('Empezar', () => run(on => app.newGame({ ...f, name: f.name.trim() || 'Yacimiento' }, on))), btn('Volver', () => { view = 'main'; draw(); }, { cls: 'q' })]
+      : [list.map(s => h('div', { class: 'sv', key: s.id }, btn([s.name, h('small', { class: 'mu' }, s.bad ? s.bad : `${clock(s.time)}, etapa ${Math.min(6, s.stage + 1)}: ${STAGES[Math.min(5, s.stage)].n}, ${ago(s.at)}`)], () => run(on => app.loadGame(s.id, on)), { off: !!s.bad }), btn('Anterior', () => run(on => app.loadGame(s.id, on, true)), { cls: 'q', title: 'Cargar el guardado anterior a este' }), btn(s.del ? '¿Seguro?' : 'Borrar', async () => { if (!s.del) { s.del = 1; draw(); return; } await DB.remove(s.id); list = await DB.list(); if (!list.length) view = 'main'; draw(); }, { cls: 'q' }))), btn('Volver', () => { view = 'main'; draw(); }, { cls: 'q' })]));
+  }
+  draw();
+}
