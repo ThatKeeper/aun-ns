@@ -6,14 +6,14 @@ const made = k => { const n = Object.values(RECIPES[k].out)[0] || 1; return g =>
 const working = (...t) => g => g.list.filter(b => t.includes(b.t) && b.st === 2 && !b.ruin).length;
 export const STAGES = [
   { n: 'Tierra firme', d: 'Pica a mano, funde tus primeros lingotes y pon en marcha la primera extracción.', pay: 60, need: { b: { perforador: 1, horno: 1, generador: 1, poste: 1, laboratorio: 1 }, r: { fe: 10 }, t: ['cintas'] }, o: [
-    ['Reúne 20 de mineral de hierro', g => g.tot.hierro || 0, 20, 'Los puntos cálidos bajo tierra al este de la Central son hierro. Mantén pulsado el ratón para picar. A mano sacas 16 por casilla; un taladro la aprovecha entera.'],
+    ['Reúne 20 de mineral de hierro', g => g.tot.hierro || 0, 20, 'Las vetas grises al este de la Central son hierro. Mantén pulsado el ratón para picar. A mano sacas 16 por casilla; un taladro la aprovecha entera.'],
     ['Construye un perforador a carbón', has('perforador'), 1, 'Está en Extracción. Colócalo sobre la veta de hierro y dale carbón.'],
-    ['Funde 10 lingotes en un horno', g => made('fe')(g) + made('cu')(g), 10, 'El horno pide piedra y arcilla, que está a 43 casillas al oeste. Cárgalo con mineral y carbón: haz clic en él o acércate y pulsa E.'],
+    ['Funde 10 lingotes en un horno', g => made('fe')(g) + made('cu')(g), 10, 'El horno pide piedra y arcilla: las dos salen al picar la tierra de cualquier sitio. Cárgalo con mineral y carbón: haz clic en él o acércate y pulsa E.'],
     ['Alimenta un laboratorio con un generador', working('laboratorio'), 1, 'Generador, poste y laboratorio a menos de 6 casillas. El vidrio sale de fundir arena: hay de sobra en la orilla del lago, a 75 casillas al oeste. Las muestras se fabrican en Inventario.'],
     ['Investiga las cintas transportadoras', tech('cintas'), 1, 'Elige la investigación en Árbol técnico.']] },
   { n: 'Automatización básica', d: 'Que el mineral llegue solo al horno y las piezas salgan sin tocarlas.', pay: 200, need: { b: { cinta: 20, taladro: 2, ensambladora: 1, divisor: 2 }, r: { placa: 100, k1: 25 }, t: ['ensamblaje'] }, o: [
     ['Tiende 20 casillas de cinta', has('cinta', 'cinta_r', 'cinta_p'), 20, 'Arrastra con la cinta seleccionada. R cambia la dirección inicial.'],
-    ['Pon en marcha 2 taladros eléctricos', working('taladro', 'perforadora', 'extractor'), 2, 'Requieren Perforación eléctrica y red.'],
+    ['Pon en marcha 2 taladros eléctricos', working('taladro', 'perforadora', 'extractor'), 2, 'Investiga antes Perforación eléctrica en el Árbol técnico. Después, ponlos sobre una veta y junto a un poste.'],
     ['Prensa 100 placas', made('placa'), 100, 'Horno, cinta, prensa. La prensa necesita que elijas la receta.'],
     ['Fabrica 25 muestras geológicas', made('k1'), 25, 'Piedra, hierro y cobre. A mano al principio; luego, en una ensambladora.'],
     ['Investiga Ensamblaje', tech('ensamblaje'), 1, 'Pasa por Conformado, Circuitos y las cintas.'],

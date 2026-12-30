@@ -20,7 +20,7 @@ export class Player {
     const lad = g.lat(2, Math.floor(this.x), Math.floor(this.y - .3)) || g.lat(2, Math.floor(this.x), Math.floor(this.y + .05)), onL = lad && lad.d.kind === 'ladder', wi = Math.floor(this.y - .5) * W + Math.floor(this.x), wet = g.world.flv[wi] > 3, sp = (this.rover ? 15 : 7.2) * (wet ? .55 : 1) * (this.load > this.cap ? .5 : 1);
     const tx = (I.r - I.l) * sp; this.vx += (tx - this.vx) * Math.min(1, dt * (this.ground ? 14 : 7)); if (Math.abs(this.vx) < .02) this.vx = 0; if (I.r - I.l) this.face = I.r - I.l;
     if (onL && !this.rover && (I.u || I.d || this.climb)) { this.climb = !this.ground || I.u; const s = lad.d.climb; this.vy = I.u ? -s : I.d ? s : 0; if (I.j && !I.u) { this.climb = false; this.vy = -9; } } else {
-      this.climb = false; this.vy = Math.min(wet ? 5 : 26, this.vy + (wet ? 14 : 34) * dt); if (I.j && (this.ground || wet)) { this.vy = wet ? -6 : -13.4; this.ground = false; this.jh = .16; g.emit('jump'); }
+      this.climb = false; this.vy = Math.min(wet ? 5 : 26, this.vy + (wet ? 14 : 34) * dt); if (I.j && (this.ground || wet)) { if (!wet) this.jumped(); this.vy = wet ? -6 : -13.4; this.ground = false; this.jh = .16; g.emit('jump'); }
       else if (I.j && g.fx.jet && this.jet > 0 && this.vy > -9 && (this.jh = (this.jh || 0) - dt) < 0) { this.vy = Math.max(-9.5, this.vy - 62 * dt); this.jet -= dt / (.9 * g.fx.jet + .5); this.jetting = 1; } }
     if (this.ground || onL) this.jet = Math.min(1, this.jet + dt * 1.6);
     const nx = this.x + this.vx * dt; if (!this.box(nx, this.y)) this.x = nx; else { let ok = false; if (this.ground || onL || wet) for (const s of this.rover ? [.5, 1.02, 2.02] : [.5, 1.02]) if (!this.box(nx, this.y - s) && !this.box(this.x, this.y - s)) { this.y -= s; this.x = nx; ok = true; break; } if (!ok) this.vx = 0; }
@@ -33,6 +33,11 @@ export class Player {
     if (dmg) this.hurt(dmg * dt, this.warn); else this.hp = Math.min(100, this.hp + dt * 4);
     if (this.queue.length) { const q = this.queue[0], R = RECIPES[q.k]; q.p += dt / (R.t * .7); if (q.p >= 1) { for (const o in R.out) { this.gain(o, R.out[o]); g.stat(o, R.out[o]); } g.res.crafted[q.k] = (g.res.crafted[q.k] || 0) + 1; q.p = 0; if (--q.n <= 0) this.queue.shift(); g.emit('craft'); } }
   }
+  /** Tres saltos seguidos en un hoyo del que no se sale a pie: es que falta una escalera. */
+  jumped() {
+    const g = this.g, t = g.time, J = this.jl = (this.jl || []).filter(j => t - j[0] < 8 && Math.abs(j[1] - this.y) < 2 && Math.abs(j[2] - this.x) < 5); J.push([t, this.y, this.x]); if (J.length < 3 || g.fx.jet || t - (this.jt ?? -99) < 45) return;
+    const X = Math.floor(this.x), Y = Math.round(this.y), wall = s => { for (let k = 1; k <= 6; k++) if ([1, 2, 3].every(j => this.solidAt(X + s * k, Y - j))) return true; return false; }; if (wall(-1) && wall(1)) { this.jt = t; g.emit('trapped'); }
+  }
   hurt(d, why) { if (this.dead > 0) return; this.hp -= d; this.hit = .3; if (this.hp <= 0) { this.dead = 2.5; this.g.emit('death'); const k = Object.keys(this.bag); let n = 0; for (const i of k) { const m = Math.floor(this.bag[i] * .3); add(this.bag, i, -m); n += m; } this.g.alert('rescate', 3, `Rescate de emergencia (${String(why).toLowerCase()}). Pierdes ${n} unidades de carga`, null, { key: 'dead' + this.g.sec, fix: 'Investiga trajes en la rama de Geología antes de bajar más.' }); } }
   respawn() { const h = this.g.hq; this.hp = 100; this.x = h.x + 2; this.y = h.y + h.h; this.vx = this.vy = 0; this.rover = false; }
   reach(x, y) { return Math.hypot(x + .5 - this.x, y + .5 - (this.y - .8)) < 5.6; }
@@ -42,7 +47,7 @@ export class Player {
     if (!w.mat[i]) { if (f && f.k !== 'vent') { if (this.mine?.i !== -f.id - 1) this.mine = { i: -f.id - 1, p: 0, x, y }; this.mine.p += dt * 1.6; if (this.mine.p >= 1) { g.cutFlora(f); this.mine = null; } return this.mine?.p || 1; } this.mine = null; return 'aire'; }
     const o = OREK[w.ore[i]], hd = Math.max(w.hard(x, y), o ? ORE[o].h : 0); if (hd > this.tier) { g.hint(`Roca de dureza ${hd > 9 ? 'extrema' : hd}. Tu broca llega a ${this.tier}.`); this.mine = null; return 'duro'; } if (g.supports(x, y)) { g.hint('Ahí se apoya una estructura.'); this.mine = null; return 'apoyo'; }
     if (this.mine?.i !== i) this.mine = { i, p: 0, x, y }; this.mine.p += dt * (1 + g.fx.handSpeed) / (MATS[w.mat[i]].t * (o ? 1.5 : 1)); g.emit('chip', { x, y, m: w.mat[i] });
-    if (this.mine.p >= 1) { if (o) { const n = Math.min(w.amt[i], HAND_ORE); this.gain(o, n); g.stat(o, n); g.res.mined += n; } else { const M = MATS[w.mat[i]], k = x + y & 1 ? M.drop : M.alt; this.gain(k, 1); g.stat(k, 1); } if (o) this.mine.n = (this.mine.n || 0) + HAND_ORE; if (o && w.amt[i] > HAND_ORE && this.mine.n < HAND_TILE) { w.amt[i] -= HAND_ORE; w.mark(i); this.mine.p = 0; const D = w.deposits[w.dep[i]]; if (D) D.vol -= HAND_ORE; } else { if (o) { const D = w.deposits[w.dep[i]]; if (D) D.vol = Math.max(0, D.vol - w.amt[i]); } g.digTile(x, y); this.mine = null; } g.emit('dig', { x, y }); }
+    if (this.mine.p >= 1) { if (o) { const n = Math.min(w.amt[i], HAND_ORE); this.gain(o, n); g.stat(o, n); g.res.mined += n; } else { const M = MATS[w.mat[i]], k = x + y & 1 ? M.drop : M.alt, n = k === 'piedra' ? 2 : 1; this.gain(k, n); g.stat(k, n); } if (o) this.mine.n = (this.mine.n || 0) + HAND_ORE; if (o && w.amt[i] > HAND_ORE && this.mine.n < HAND_TILE) { w.amt[i] -= HAND_ORE; w.mark(i); this.mine.p = 0; const D = w.deposits[w.dep[i]]; if (D) D.vol -= HAND_ORE; } else { if (o) { const D = w.deposits[w.dep[i]]; if (D) D.vol = Math.max(0, D.vol - w.amt[i]); } g.digTile(x, y); this.mine = null; } g.emit('dig', { x, y }); }
     return this.mine?.p || 1;
   }
 }

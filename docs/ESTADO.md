@@ -2,12 +2,13 @@
 
 ## Validado con pruebas automáticas
 
-`npm test` ejecuta 45 pruebas:
+`npm test` ejecuta 54 pruebas:
 
 - **Producción:** cadena completa de la veta al cofre, conservación de materia, máquinas bloqueadas, lavado con desagüe, vapor, laboratorio.
 - **Energía:** cortes, prioridades, sobrecarga y rearme, baterías, transformador, reserva.
 - **Logística:** caudal de cada cinta, curvas y cruces, subterráneas, clasificador y divisor, saturación sin pérdidas, ferrocarril, drones, neumática, lógica.
 - **Partida:** guardar y cargar, determinismo, partidas dañadas, migración, planos, mejorar y reubicar, averías, derrumbes, inundación, economía.
+- **Atascos de novato:** salida del horno, ajuste al suelo, última cinta, aviso de escalera y piedra a mano (`tests/novato.test.js`).
 - **Escala:** más de 4000 piezas durante 5 minutos simulados.
 - **Progresión:** un robot completa las etapas 1, 2 y 3 pagando los costes reales con cinco semillas. Otra vigila el reparto de investigación y materia prima entre etapas. Otra prueba recorre el árbol y demuestra que cada tecnología, edificio, receta, material y fluido se puede alcanzar en algún orden. Otra termina el Proyecto Núcleo.
 

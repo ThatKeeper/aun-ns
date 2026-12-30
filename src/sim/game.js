@@ -94,6 +94,13 @@ export class Game {
     else if ((l === 2 || d.kind === 'wall') && !o.sup && !this.anchored(x, y)) return no('Debe tocar roca u otra estructura.');
     if (d.sky && this.openSky(x, y, d.w) < 1) return no('Necesita cielo abierto.'); if (!o.nocost) { const m = this.afford(d.cost, x, y); if (m) return { ok: false, why: `Falta ${ITEMS[m].n.toLowerCase()}: ${this.avail(m, x, y)} de ${d.cost[m]}.`, miss: m, rep }; } return { ok: true, rep };
   }
+  /** Altura a la que el edificio apoya bien: corrige hasta 3 casillas si el puntero cae en el aire o dentro del suelo. */
+  settle(t, x, y, r = 0, f = false, o = {}) {
+    const d = BUILDINGS[t], q = { ...o, nocost: 1 }; if (d.layer && d.kind !== 'pole' || d.air || d.drag || FREE.has(d.kind)) return y; const c = this.check(t, x, y, r, f, q); if (c.ok || !/^(Sin apoyo|Hay roca)/.test(c.why)) return y;
+    for (let k = 1; k <= 3; k++) for (const s of c.why[0] === 'S' ? [k, -k] : [-k, k]) if (this.check(t, x, y + s, r, f, q).ok) return y + s; return y;
+  }
+  /** Dirección de la última casilla de un trazado: si choca con roca y tiene una máquina al lado, apunta a ella. */
+  beltEnd(t, x, y, r) { if (!this.world.solid(x + DX[r], y + DY[r])) return r; for (const q of [(r + 1) & 3, (r + 3) & 3]) { const b = this.at(x + DX[q], y + DY[q]); if (b && ['hq', 'chest', 'craft', 'lab', 'export', 'station', 'workshop', 'gen'].includes(b.d.kind)) return q; } return r; }
   build(t, x, y, r = 0, f = false, cfg, o) {
     const c = this.check(t, x, y, r, f, o); if (!c.ok) return c; const d = BUILDINGS[t]; if (!this.free) this.pay(d.cost, x, y); let keep = null; if (c.rep) { const q = c.rep; if (q.it && d.kind === 'belt') keep = q; if (!this.free) for (const k in q.d.cost) this.store(k, q.d.cost[k], x, y); this.unlink(q); }
     for (let j = 0; j < d.h; j++) for (let i = 0; i < d.w; i++) if (!d.layer) { const fl = this.floraAt(x + i, y + j); if (fl) this.cutFlora(fl); }

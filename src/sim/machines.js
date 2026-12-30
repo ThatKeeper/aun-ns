@@ -37,7 +37,20 @@ export class Machines {
     const r = Math.min(n, this.room(b, k, hand)); if (r <= 0) return 0; const d = b.d; if (this.isFuel(b, k)) { b.fuel ??= {}; add(b.fuel, k, r); } else { add(b.inv, k, r); } return r;
   }
   /** Búfer de salida: corto si alguien recoge por un puerto, una pila de 50 si se retira a mano. */
-  buf(b, n) { return this.outs(b).some(o => this.g.at(o.tx, o.ty)) ? n : 50; }
+  buf(b, n, k) { return this.outs(b).some(o => k ? this.takes(b, o, k) : this.g.at(o.tx, o.ty)) ? n : 50; }
+  /** ¿Lo que hay ante el puerto o puede recibir k alguna vez? Una cinta que viene hacia aquí o una máquina que no usa k no cuentan como salida. */
+  takes(b, o, k) {
+    const t = this.g.at(o.tx, o.ty); if (!t || t === b) return false; const K = t.d.kind;
+    if (K === 'belt' || K === 'under' || K === 'router') return t.r !== ((o.r + 2) & 3) || K === 'router' && t.d.mode === 'cross';
+    if (K === 'chest' || K === 'hq' || K === 'export' || K === 'station') return true;
+    if (K === 'lab') return k[0] === 'k' && k.length === 2; if (K === 'workshop') return k === 'repuesto';
+    return !!(ITEMS[k].mj && (t.d.fuel || t.d.fuelgen) || t.d.itemgen && t.d.itemgen[0] === k || K === 'craft' && this.needs(t, k));
+  }
+  /** Explica una salida llena: qué lado está atascado o dónde poner la cinta. */
+  blocked(b, k, p, what) {
+    const O = this.outs(b), side = o => ['a la derecha', 'abajo', 'a la izquierda', 'arriba'][o.r], own = O[p] && this.takes(b, O[p], k) ? O[p] : O.find(o => this.takes(b, o, k)); if (own) return `${what}: lo que hay ${side(own)} no admite más.`;
+    return `${what}: pon una cinta o un almacén ${[...new Set(O.map(side))].join(' o ')}.`;
+  }
   outs(b) { const d = b.d, L = d.out; if (!L) return []; if (b.oc) return b.oc; return b.oc = L.map(([dx, dy, r]) => { if (b.f) { dx = b.w - 1 - dx; r = r === 0 ? 2 : r === 2 ? 0 : r; } const x = b.x + dx, y = b.y + dy; return { x, y, r, tx: x + DX[r], ty: y + DY[r] }; }); }
   /** Entrega físicamente lo que haya en el búfer del puerto a la cinta o máquina de enfrente. */
   push(b) {
@@ -47,7 +60,7 @@ export class Machines {
       if (b.d.kind === 'chest' || b.d.kind === 'hq' || b.d.kind === 'station') { const src = b.d.kind === 'station' ? b.rcv : b.inv; if (b.hold) continue; if (b.pf && b.pf[p] === false) continue; const sel = b.pick; const keys = sel ? src[sel] ? [sel] : [] : Object.keys(src); if (!keys.length) continue; const s = b.rr = ((b.rr || 0) + 1) % keys.length; for (let i = 0; i < keys.length; i++) { const k = keys[(s + i) % keys.length]; if (g.offerK(t, k, o.r, b)) { add(src, k, -1); break; } } continue; }
       const buf = p < n ? b.out[p] : null; const one = q => { for (const k in q) if (q[k] >= 1 && g.offerK(t, k, o.r, b)) { add(q, k, -1); return true; } return false; };
       if (buf) for (let i = 0; i < 2; i++) if (!one(buf)) break;
-      const other = O[1 - p]; if (p < 2 && n > 1 && other && !(g.at(other.tx, other.ty))) one(b.out[1 - p]);      // un solo puerto conectado: por él sale todo
+      const other = O[1 - p], q = b.out[1 - p]; if (p < 2 && n > 1 && other) for (const k in q) if (q[k] >= 1 && !this.takes(b, other, k) && this.takes(b, o, k) && g.offerK(t, k, o.r, b)) { add(q, k, -1); break; }      // si el otro lado no sirve para k, sale todo por este
     }
   }
   burn(b, kj) { b.fb ??= 0; while (b.fb < kj) { const k = b.fuel && Object.keys(b.fuel).sort((x, y) => (x === 'madera' ? 0 : 1) - (y === 'madera' ? 0 : 1))[0]; if (!k) return b.fb > 0 ? (b.fb = 0, false) : false; add(b.fuel, k, -1); this.g.stat(k, -1); b.fb += ITEMS[k].mj * 1000; } b.fb -= kj; return true; }
@@ -85,7 +98,7 @@ export class Machines {
   }
   drill(b, dt) {
     const g = this.g, d = b.d, w = g.world; if (!b.tg || g.tick - b.tt > 400) this.targets(b); if (!b.tg.length) { b.why = b.hardT ? 'La veta exige una máquina de más nivel.' : 'Sin mineral al alcance. Mira la zona de extracción al colocarla.'; return [0, 0]; }
-    if (total(b.out[0]) >= this.buf(b, 12)) { b.why = 'Salida bloqueada: conecta una cinta o un almacén al puerto.'; return [3, 0]; }
+    const ok = Object.keys(b.out[0])[0]; if (total(b.out[0]) >= this.buf(b, 12, ok)) { b.why = this.blocked(b, ok, 0, `Salida llena de ${ITEMS[ok].n.toLowerCase()}`); return [3, 0]; }
     const dep = Math.max(0, w.depth(b.x, b.y)); b.want = (d.kw || 0) * (1 + dep / 250); if (d.fuel && !this.burn(b, d.fuel * dt)) { b.why = 'Sin combustible: dale carbón o madera.'; return [4, 0]; }
     const i = b.tg[b.ti % b.tg.length], D = w.deposits[w.dep[i]], k = OREK[w.ore[i]]; if (!k || !w.amt[i]) { b.tg.splice(b.ti % b.tg.length, 1); return [2, b.eff]; }
     const sp = d.rate * b.eff * (1 + g.fx.mine) * (D?.pur || 1) / (1 + dep / 500); b.rate = sp; b.pr += sp * dt; if (b.eff < .02) return [1, 0];
@@ -112,7 +125,7 @@ export class Machines {
     const rk = this.recipeOf(b); if (!rk) { b.why = b.rec === 'auto' ? 'Sin material de entrada.' : 'Elige una receta.'; b.cur = null; return [b.rec === 'auto' ? 1 : 0, 0]; } b.cur = rk; const R = RECIPES[rk];
     for (const f in R.fin || {}) { const c = R.fin[f] * 3; if ((b.fi[f] || 0) < c) b.fi[f] = (b.fi[f] || 0) + g.fluids.take(b, f, c - (b.fi[f] || 0)); }
     if (!(b.pr > 0)) {
-      for (const i in R.out) if ((b.out[0][i] || 0) >= this.buf(b, Math.max(6, R.out[i] * 3))) { b.why = `Salida llena de ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; } for (const i in R.by || {}) if ((b.out[1][i] || 0) >= this.buf(b, 8)) { b.why = `Subproducto sin salida: ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; }
+      for (const i in R.out) if ((b.out[0][i] || 0) >= this.buf(b, Math.max(6, R.out[i] * 3), i)) { b.why = this.blocked(b, i, 0, `Salida llena de ${ITEMS[i].n.toLowerCase()}`); return [3, 0]; } for (const i in R.by || {}) if ((b.out[1][i] || 0) >= this.buf(b, 8, i)) { b.why = this.blocked(b, i, 1, `Subproducto atascado, ${ITEMS[i].n.toLowerCase()}`); return [3, 0]; }
       for (const f in R.fout || {}) if ((b.fo[f] || 0) >= R.fout[f] * 2) { if (f === 'agua') { b.fo.agua = 0; continue; }   // el agua limpia sobrante se vierte: devolverla a una red llena no debe parar la depuradora
         b.why = `Sin desagüe: ${f.replace('_', ' ')}. Conecta una tubería vacía o un tanque.`; return [3, 0]; }
       for (const i in R.in) if ((b.inv[i] || 0) < R.in[i]) { b.why = `Falta ${ITEMS[i].n.toLowerCase()}.`; return [1, 0]; } for (const f in R.fin || {}) if ((b.fi[f] || 0) < R.fin[f]) { b.why = `Falta ${f.replace('_', ' ')}${(b.fnets || []).some(n => n.dry) ? ': la presión no alcanza esta altura, añade una bomba de refuerzo' : ' por tubería'}.`; return [1, 0]; }
