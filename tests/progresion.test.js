@@ -15,3 +15,7 @@ test('coherencia de datos: referencias, valor añadido y sin máquinas ni materi
   const ocio = Object.keys(ITEMS).filter(k => !used.has(k)); console.log('Materiales que solo se venden o usan a mano:', ocio.join(', ')); assert.ok(ocio.length <= 10, ocio.join());
   const bad = []; for (const [k, R] of Object.entries(RECIPES)) { const v = o => Object.entries(o || {}).reduce((s, [i, n]) => s + ITEMS[i].val * n, 0); if (R.out && Object.keys(R.out).length && v(R.out) + v(R.by) < v(R.in) * .7) bad.push(k); } assert.deepEqual(bad, [], 'recetas que destruyen valor');
 });
+import { budget } from '../tools/ritmo.mjs';
+test('ritmo: la materia prima crece en cada etapa y ninguna concentra más de un tercio de la investigación', () => {
+  const { rows } = budget(), tot = rows.reduce((a, r) => a + r.lab, 0); rows.forEach((r, i) => { assert.ok(r.lab < tot / 3, `${r.n}: ${(r.lab / tot * 100).toFixed(0)} % de la investigación`); if (i) assert.ok(r.raw > rows[i - 1].raw * 1.05, `${r.n} pide ${r.raw | 0} y la anterior ${rows[i - 1].raw | 0}`); assert.ok(r.techs.length <= 16, `${r.n}: ${r.techs.length} tecnologías`); });
+});

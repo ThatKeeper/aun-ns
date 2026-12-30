@@ -20,13 +20,14 @@ export class Fluids {
   writeback() { for (const n of this.nets) for (const p of n.pipes) { p.pa = n.amt / n.pipes.length; p.pf = n.amt > .01 ? n.f : null; } }
   mark() { if (!this.dirty) { this.writeback(); this.dirty = true; } }
   /** Toma hasta q de fluido f para b. La cota importa: por encima de la carga no llega nada. */
-  take(b, f, q) { let got = 0; for (const n of b.fnets || []) { if (n.f !== f || n.amt <= 0) continue; if (b.y + b.h - 1 < n.head) { n.dry = 1; continue; } const x = Math.min(q - got, n.amt); n.amt -= x; got += x; n.q += x; if (got >= q) break; } return got; }
-  put(b, f, q) { let left = q; const N = b.fnets || []; for (const pass of [0, 1]) for (const n of N) { if (left <= 0) return q; if (pass === 0 ? n.f !== f : n.f && n.amt > .01 || n.lk && n.lk !== f) continue; if (pass === 1) { if (n.f === f) continue; n.f = f; n.amt = 0; } const x = Math.min(left, n.cap - n.amt); n.amt += x; left -= x; } return q - left; }
+  take(b, f, q) { let got = 0; for (const n of b.fnets || []) { if (n.f !== f || n.amt <= 0) continue; if (b.y + b.h - 1 < n.head) { if (n.head < 1e8) n.dry = 1; continue; } const x = Math.min(q - got, n.amt); n.amt -= x; got += x; n.q += x; if (got >= q) break; } return got; }
+  /** Vierte en las redes que toca b. Solo ocupa una vacía si ninguna lleva ya ese fluido: así no ensucia su propia entrada cuando se vacía un instante. */
+  put(b, f, q) { let left = q; const N = b.fnets || [], own = N.some(n => n.f === f); for (const pass of own ? [0] : [0, 1]) for (const n of N) { if (left <= 0) return q; if (pass === 0 ? n.f !== f : n.f && n.amt > .01 || n.lk && n.lk !== f) continue; if (pass === 1) { if (n.f === f) continue; n.f = f; n.amt = 0; } const x = Math.min(left, n.cap - n.amt); n.amt += x; left -= x; } return q - left; }
   step(dt) {
     if (this.dirty) this.rebuild();
     for (const n of this.nets) {
       let h = 1e9, bo = 0; for (const m of n.con) { const k = m.d.kind; if (k === 'pump' && m.run) h = Math.min(h, m.y - m.d.lift); else if (k === 'tank') { if (m.fl && m.fl.f === n.f && m.fl.a > 1) h = Math.min(h, m.y - 4); } else if (k === 'booster') { if ((m.sat || 0) > .3 && m.c > 0) bo += m.d.lift; } else if (m.fo && m.fo[n.f] !== undefined) h = Math.min(h, m.y - 30); }
-      if (n.f === 'vapor') h = -1e9; if (h < 1e8) n.head = h - bo; else if (n.amt < 1) n.head = 1e9; n.flow = n.flow * .8 + n.q / dt * .2; n.q = 0;
+      if (n.f === 'vapor') h = -1e9; if (h < 1e8) n.head = h - bo; else if (n.amt < 1) n.head = 1e9; n.dry = 0; n.flow = n.flow * .8 + n.q / dt * .2; n.q = 0;
       if (n.amt < .01) { n.amt = 0; if (!n.pipes[0].lock) n.f = null; }
     }
     for (const b of this.g.list) if (b.d.kind === 'tank') {                                   // el tanque iguala su nivel con las redes que toca

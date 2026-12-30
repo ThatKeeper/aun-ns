@@ -27,3 +27,8 @@ test('receta automática no mezcla y la manual vacía el contenido', () => {
 test('laboratorio consume kits y completa una tecnología que desbloquea edificios', () => {
   const g = arena(); g.free = false; g.calcFx(); g.research('cintas'); g.free = true; const l = put(g, 'laboratorio', 700, 89); l.inv.k1 = 6; plant(g, 690, 92); put(g, 'poste', 699, 89); run(g, 45); g.free = false; assert.ok(g.tech.done.has('cintas')); assert.ok(g.known('cinta')); assert.ok(!g.known('cinta_r'));
 });
+test('planta de aguas: devolver el agua limpia a la red de la bomba no bloquea ni ensucia la tubería de entrada', () => {
+  const g = arena(); for (let x = 660; x < 671; x++) for (let y = 92; y < 96; y++) { const i = y * 1600 + x; g.world.mat[i] = 0; g.world.flv[i] = 8; g.world.fty[i] = 1; }
+  put(g, 'bomba', 671, 90); for (let x = 673; x < 686; x++) put(g, 'tuberia', x, 91); const l = put(g, 'lavadora', 676, 89), t = put(g, 'tratamiento', 681, 89); t.rec = 'reciclar'; for (let x = 677; x < 683; x++) put(g, 'tuberia', x, 89); plant(g, 690, 92); put(g, 'poste', 675, 89); put(g, 'poste', 685, 89);
+  for (let i = 0; i < 12; i++) { l.inv.hierro_t = 10; l.out = [{}, {}]; t.out = [{}, {}]; run(g, 20); } assert.ok(l.made >= 50, `lavadora ${l.made}: ${l.why}`); assert.ok(t.made >= 15, `depuradora ${t.made}: ${t.why}`);
+});

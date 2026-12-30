@@ -42,6 +42,10 @@ Los encargos miden hechos de la partida (piezas fabricadas, megavatios, metros),
 
 ## Decisiones de equilibrio
 
+- A mano se sacan 2 unidades por golpe y 16 por casilla de mena; el resto de la casilla se pierde. Con 6 por golpe, picar rendía como diez taladros eléctricos y automatizar no compensaba.
+- El manto de tierra da mitad arcilla y mitad piedra.
+- Ninguna etapa concentra más de un tercio de la investigación y cada una pide más materia prima que la anterior. Lo comprueba una prueba.
+- El agua limpia que sobra de una depuradora se vierte: devolverla a la red de la bomba no la detiene.
 - Los primeros yacimientos de hierro, cobre, carbón, arcilla y caliza están garantizados cerca de la Central con cualquier semilla. La arena del primer vidrio sale de la orilla de los lagos.
 - Una máquina sin nada conectado a su puerto acumula hasta 50 piezas para que el arranque a mano no sea tedioso; con cinta conectada el búfer es corto y la saturación se nota.
 - A mano se puede cargar una pila entera; por cinta la máquina solo admite unas pocas cargas, así no acapara.

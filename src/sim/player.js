@@ -4,6 +4,10 @@ import { MATS, OREK, ORE, ITEMS } from '../data/items.js';
 import { RECIPES } from '../data/recipes.js';
 import { ambient } from './gen.js';
 import { add, total } from './machines.js';
+/** Mena por golpe: unas 2 por segundo, como tres taladros. Con más, automatizar no compensaría. */
+const HAND_ORE = 2;
+/** Lo que da a mano una casilla de mena antes de romperse. El resto se pierde: vaciar la veta es cosa de máquinas, y así se puede cruzar a pie. */
+const HAND_TILE = 16;
 export class Player {
   constructor(g) { this.g = g; this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; this.face = 1; this.ground = false; this.bag = {}; this.hp = 100; this.jet = 1; this.queue = []; this.mine = null; this.rover = false; this.in = { l: 0, r: 0, u: 0, d: 0, j: 0 }; this.climb = false; this.st = 'idle'; this.anim = 0; this.dead = 0; }
   get cap() { return 600 + this.g.fx.bag; } get load() { return total(this.bag); } get tier() { return 1 + this.g.fx.hand; } get hw() { return this.rover ? 1.1 : .32; } get ht() { return this.rover ? 1.8 : 1.45; }
@@ -38,7 +42,7 @@ export class Player {
     if (!w.mat[i]) { if (f && f.k !== 'vent') { if (this.mine?.i !== -f.id - 1) this.mine = { i: -f.id - 1, p: 0, x, y }; this.mine.p += dt * 1.6; if (this.mine.p >= 1) { g.cutFlora(f); this.mine = null; } return this.mine?.p || 1; } this.mine = null; return 'aire'; }
     const o = OREK[w.ore[i]], hd = Math.max(w.hard(x, y), o ? ORE[o].h : 0); if (hd > this.tier) { g.hint(`Roca de dureza ${hd > 9 ? 'extrema' : hd}. Tu broca llega a ${this.tier}.`); this.mine = null; return 'duro'; } if (g.supports(x, y)) { g.hint('Ahí se apoya una estructura.'); this.mine = null; return 'apoyo'; }
     if (this.mine?.i !== i) this.mine = { i, p: 0, x, y }; this.mine.p += dt * (1 + g.fx.handSpeed) / (MATS[w.mat[i]].t * (o ? 1.5 : 1)); g.emit('chip', { x, y, m: w.mat[i] });
-    if (this.mine.p >= 1) { if (o) { const n = Math.min(w.amt[i], 6); this.gain(o, n); g.stat(o, n); g.res.mined += n; } else { const M = MATS[w.mat[i]], k = (x * 7 + y * 3) % 3 ? M.drop : M.alt; this.gain(k, 1); g.stat(k, 1); } if (o && w.amt[i] > 6) { w.amt[i] -= 6; w.mark(i); this.mine.p = 0; const D = w.deposits[w.dep[i]]; if (D) D.vol -= 6; } else { g.digTile(x, y); this.mine = null; } g.emit('dig', { x, y }); }
+    if (this.mine.p >= 1) { if (o) { const n = Math.min(w.amt[i], HAND_ORE); this.gain(o, n); g.stat(o, n); g.res.mined += n; } else { const M = MATS[w.mat[i]], k = x + y & 1 ? M.drop : M.alt; this.gain(k, 1); g.stat(k, 1); } if (o) this.mine.n = (this.mine.n || 0) + HAND_ORE; if (o && w.amt[i] > HAND_ORE && this.mine.n < HAND_TILE) { w.amt[i] -= HAND_ORE; w.mark(i); this.mine.p = 0; const D = w.deposits[w.dep[i]]; if (D) D.vol -= HAND_ORE; } else { if (o) { const D = w.deposits[w.dep[i]]; if (D) D.vol = Math.max(0, D.vol - w.amt[i]); } g.digTile(x, y); this.mine = null; } g.emit('dig', { x, y }); }
     return this.mine?.p || 1;
   }
 }

@@ -94,8 +94,8 @@ export class Machines {
     return [2, b.eff];
   }
   digger(b, dt) {
-    const g = this.g, w = g.world, y = b.y + b.h, m = w.mat[y * W + b.x + 1] || 1; if (total(b.out[0]) >= 12) { b.why = 'Salida bloqueada.'; return [3, 0]; } b.want = b.d.kw; b.rate = b.d.rate * b.eff * (1 + g.fx.mine); if (b.eff < .02) return [1, 0]; b.pr += b.rate * dt;
-    while (b.pr >= 1) { b.pr--; b.nn = (b.nn || 0) + 1; const M = MATS[m], k = m === 2 && b.nn % 5 === 0 ? 'caliza' : b.nn % 4 === 0 ? M.alt : M.drop; add(b.out[0], k, 1); g.stat(k, 1); } b.mix = { [MATS[m].drop]: 1 }; return [2, b.eff];
+    const g = this.g, w = g.world, y = b.y + b.h, m = w.mat[y * W + b.x + 1] || 1; if (total(b.out[0]) >= this.buf(b, 12)) { b.why = 'Salida bloqueada.'; return [3, 0]; } b.want = b.d.kw; b.rate = b.d.rate * b.eff * (1 + g.fx.mine); if (b.eff < .02) return [1, 0]; b.pr += b.rate * dt;
+    while (b.pr >= 1) { b.pr--; b.nn = (b.nn || 0) + 1; const M = MATS[m], k = m === 2 && b.nn % 5 === 0 ? 'caliza' : b.nn % 2 === 0 ? M.alt : M.drop; add(b.out[0], k, 1); g.stat(k, 1); } b.mix = { [MATS[m].drop]: 1 }; return [2, b.eff];
   }
   tunnel(b, dt) {
     const g = this.g, w = g.world, dir = b.f ? 1 : -1, x = b.f ? b.x + b.w + (b.adv || 0) : b.x - 1 - (b.adv || 0); if (total(b.out[0]) >= 30) { b.why = 'Salida bloqueada: retira el escombro.'; return [3, 0]; } if ((b.adv || 0) >= b.d.len) { b.why = 'Galería terminada. Reubícala para seguir.'; return [0, 0]; }
@@ -113,7 +113,8 @@ export class Machines {
     for (const f in R.fin || {}) { const c = R.fin[f] * 3; if ((b.fi[f] || 0) < c) b.fi[f] = (b.fi[f] || 0) + g.fluids.take(b, f, c - (b.fi[f] || 0)); }
     if (!(b.pr > 0)) {
       for (const i in R.out) if ((b.out[0][i] || 0) >= this.buf(b, Math.max(6, R.out[i] * 3))) { b.why = `Salida llena de ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; } for (const i in R.by || {}) if ((b.out[1][i] || 0) >= this.buf(b, 8)) { b.why = `Subproducto sin salida: ${ITEMS[i].n.toLowerCase()}.`; return [3, 0]; }
-      for (const f in R.fout || {}) if ((b.fo[f] || 0) >= R.fout[f] * 2) { b.why = `Sin desagüe: ${f.replace('_', ' ')}. Conecta una tubería vacía o un tanque.`; return [3, 0]; }
+      for (const f in R.fout || {}) if ((b.fo[f] || 0) >= R.fout[f] * 2) { if (f === 'agua') { b.fo.agua = 0; continue; }   // el agua limpia sobrante se vierte: devolverla a una red llena no debe parar la depuradora
+        b.why = `Sin desagüe: ${f.replace('_', ' ')}. Conecta una tubería vacía o un tanque.`; return [3, 0]; }
       for (const i in R.in) if ((b.inv[i] || 0) < R.in[i]) { b.why = `Falta ${ITEMS[i].n.toLowerCase()}.`; return [1, 0]; } for (const f in R.fin || {}) if ((b.fi[f] || 0) < R.fin[f]) { b.why = `Falta ${f.replace('_', ' ')}${(b.fnets || []).some(n => n.dry) ? ': la presión no alcanza esta altura, añade una bomba de refuerzo' : ' por tubería'}.`; return [1, 0]; }
       if (d.fuel && !this.hasFuel(b)) { b.why = 'Sin combustible: dale carbón o madera.'; return [4, 0]; }
       if (d.kw && b.eff < .02) { b.want = d.kw; return [1, 0]; }

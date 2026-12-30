@@ -2,14 +2,14 @@
 
 ## Validado con pruebas automáticas
 
-`npm test` ejecuta 43 pruebas:
+`npm test` ejecuta 45 pruebas:
 
 - **Producción:** cadena completa de la veta al cofre, conservación de materia, máquinas bloqueadas, lavado con desagüe, vapor, laboratorio.
 - **Energía:** cortes, prioridades, sobrecarga y rearme, baterías, transformador, reserva.
 - **Logística:** caudal de cada cinta, curvas y cruces, subterráneas, clasificador y divisor, saturación sin pérdidas, ferrocarril, drones, neumática, lógica.
 - **Partida:** guardar y cargar, determinismo, partidas dañadas, migración, planos, mejorar y reubicar, averías, derrumbes, inundación, economía.
 - **Escala:** más de 4000 piezas durante 5 minutos simulados.
-- **Progresión:** un robot completa la etapa 1 pagando los costes reales con cinco semillas, en unos 6 minutos de tiempo simulado. Otra prueba recorre el árbol y demuestra que cada tecnología, edificio, receta, material y fluido se puede alcanzar en algún orden. Otra termina el Proyecto Núcleo.
+- **Progresión:** un robot completa las etapas 1, 2 y 3 pagando los costes reales con cinco semillas. Otra vigila el reparto de investigación y materia prima entre etapas. Otra prueba recorre el árbol y demuestra que cada tecnología, edificio, receta, material y fluido se puede alcanzar en algún orden. Otra termina el Proyecto Núcleo.
 
 ## Validado en navegador
 
@@ -17,7 +17,7 @@ En Chromium, con ratón y teclado reales: caminar, picar, escanear, construir ar
 
 ## Limitaciones conocidas
 
-- **Equilibrio de las etapas 2 a 6 sin jugar a tiempo real.** Está demostrado que se pueden completar, no cuánto se tarda ni si el ritmo es bueno. Es lo primero que conviene ajustar con partidas de verdad.
+- **Ritmo sin confirmar con personas.** Las etapas 1 a 3 están jugadas por un robot que acarrea a mano (unos 7, 32 y 200 a 260 minutos); es un techo, no una previsión. Las etapas 4 a 6 solo están equilibradas sobre el papel con `npm run ritmo`.
 - **Rendimiento gráfico sin medir en una GPU.** Aquí solo había render por software (unos 22 fotogramas por segundo a 1280×720). La simulación sí está medida.
 - **Solo probado en Chromium.** Firefox y Safari deberían funcionar (WebGL2 y módulos ES), pero no se han comprobado.
 - **Táctil básico.** Se puede ver, moverse y abrir paneles en un móvil, pero el juego está pensado para ratón y teclado. No se ha probado en un teléfono real.

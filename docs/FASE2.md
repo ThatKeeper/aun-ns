@@ -1,10 +1,12 @@
 # Fase 2: ritmo, escala y alcance
 
-La fase 1 dejó un juego completo que se puede terminar. La fase 2 debe conseguir que merezca la pena terminarlo. Este plan sale de las limitaciones de [ESTADO.md](ESTADO.md) y de la medición de abajo. Nada de lo que sigue está hecho, salvo lo indicado en «Preparado».
+La fase 1 dejó un juego completo que se puede terminar. La fase 2 debe conseguir que merezca la pena terminarlo. Este plan sale de las limitaciones de [ESTADO.md](ESTADO.md) y de la medición de abajo. El bloque 1 está hecho; los demás, no.
 
 No confundir con la «Fase 2» de `docs/arte/`, que es la del pack de assets original.
 
 ## Punto de partida medido
+
+Medición inicial, antes del bloque 1.
 
 `npm run ritmo` calcula desde las tablas lo mínimo que exigen los encargos de cada etapa. Con dos laboratorios:
 
@@ -28,13 +30,25 @@ Lo que se ve:
 
 ## Bloques, por orden
 
-### 1. Ritmo de las etapas 2 a 6
+### 1. Ritmo de las etapas 2 a 6 (hecho)
 
-- Ampliar el robot de `tests/etapa1.test.js` para que juegue la etapa 2 y después la 3 con costes reales.
-- Repartir las tecnologías de la etapa 4 y recortar la espera de la 6.
-- Dar a la etapa 5 una exigencia propia mayor que la de la 4.
+Presupuesto con dos laboratorios, después de corregir la herramienta (antes ignoraba las máquinas, perforadoras, trajes y fluidos que exige cada receta) y las tablas:
 
-**Hecho cuando:** ninguna etapa concentra más de un tercio de la investigación total, la materia prima crece en cada etapa y el robot completa la 2 y la 3 con cinco semillas.
+| Etapa | Tecnologías | Investigar (min) | Parte | Materia prima |
+|---|---:|---:|---:|---:|
+| Tierra firme | 1 | 0,2 | 0 % | 199 |
+| Automatización básica | 5 | 3,1 | 2 % | 818 |
+| Red industrial | 13 | 17,6 | 9 % | 4 249 |
+| Ingeniería profunda | 14 | 49,9 | 24 % | 12 290 |
+| Frontera abisal | 11 | 65,3 | 32 % | 14 539 |
+| Proyecto Núcleo | 7 | 68,0 | 33 % | 15 495 |
+
+Con la herramienta corregida, la situación de partida era 22 tecnologías en la etapa 4 y un 48 % de la investigación en la 6.
+
+- El robot de `tests/robot.js` completa las etapas 1 a 3 con cinco semillas: unos 7, 32 y 200 a 260 minutos de juego, acarreando todo a mano.
+- Jugar con costes reales destapó fallos que las pruebas aisladas no veían: picar a mano rendía más que los taladros, cruzar una veta a pie llevaba minutos, la piedra era un cuello de botella oculto, la depuradora ensuciaba su propia tubería de entrada y el encargo de 1 MW medía consumo en vez de potencia disponible.
+
+**Queda pendiente:** que el robot automatice, para medir cuánto ahorra una fábrica, y que juegue las etapas 4 a 6. Y tu opinión: si se hace pesado, dónde.
 
 ### 2. Rendimiento con fábricas grandes
 

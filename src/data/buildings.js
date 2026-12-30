@@ -39,7 +39,7 @@ export const BUILDINGS = {
   eolica: B('Turbina eólica', 'Energía', 2, 6, { p_hierro: 12, componente: 3, cable: 10 }, 'Más viento a más altura. Necesita cielo abierto.', { kind: 'gen', gen: 130, needs: 'viento', heat: 0, pol: 0, wear: .6 }),
   geotermica: B('Central geotérmica', 'Energía', 4, 4, { p_titanio: 10, tubo: 30, componente: 10 }, 'Aprovecha roca por encima de 80 °C o lava cercana.', { kind: 'gen', gen: 950, needs: 'calor', heat: 1, pol: 0, wear: .8 }),
   nuclear: B('Reactor nuclear', 'Energía', 5, 5, { hormigon: 80, p_acero: 40, procesador: 12, l_tungsteno: 10 }, 'Consume barras de combustible y agua purificada. Sin refrigeración, se detiene de emergencia.', { kind: 'gen', gen: 7000, itemgen: ['barra_u', 240, 'residuo'], coolant: ['agua_pura', 20], heat: 14, pol: 0, wear: .6, out: out(5, 5) }),
-  resonador: B('Anillo resonador', 'Energía', 5, 5, { aleacion: 40, bobina: 16, modulo: 8, nucleo: 1 }, 'Extrae energía de la resonancia del núcleo terrestre.', { kind: 'gen', gen: 32000, itemgen: ['nucleo', 1800, null], coolant: ['refrigerante', 10], heat: 10, pol: 0, wear: .4 }),
+  resonador: B('Anillo resonador', 'Energía', 5, 5, { aleacion: 100, bobina: 60, modulo: 30, nucleo: 1 }, 'Extrae energía de la resonancia del núcleo terrestre.', { kind: 'gen', gen: 32000, itemgen: ['nucleo', 1800, null], coolant: ['refrigerante', 10], heat: 10, pol: 0, wear: .4 }),
   bateria_r: B('Banco de baterías', 'Energía', 2, 2, { l_cobre: 10, p_hierro: 6, azufre: 6 }, 'Almacena 20 MJ.', { kind: 'bat', cap: 20000, io: 200 }),
   acumulador: B('Acumulador industrial', 'Energía', 3, 3, { bateria: 10, p_acero: 8, circuito: 6 }, 'Almacena 200 MJ.', { kind: 'bat', cap: 200000, io: 2500 }),
   poste: B('Poste eléctrico', 'Energía', 1, 3, { madera: 2, cable: 2 }, 'Alimenta máquinas a 6 casillas. Línea de 14. Soporta 600 kW.', { kind: 'pole', area: 6, link: 14, cap: 600, loss: .0025, noflip: 1, layer: 2 }),
@@ -93,7 +93,7 @@ export const BUILDINGS = {
   foco: B('Foco', 'Infraestructura', 1, 1, { l_hierro: 1, cable: 1 }, 'Ilumina 12 casillas. Consume 2 kW.', { kind: 'lamp', kw: 2, air: 1 }),
   // ——— Únicos
   central: B('Central Estrato', 'Únicos', 6, 4, {}, 'Tu cápsula de aterrizaje: almacén, taller manual y oficina de contratos.', { kind: 'hq', cap: 3000, unique: 1, out: [[5, 3, 0]] }),
-  nucleo_taladro: B('Taladro del Núcleo', 'Únicos', 6, 7, { nucleo: 4, compuesto: 40, aleacion: 60, modulo: 12, l_tungsteno: 40, hormigon: 200 }, 'La obra final. Constrúyelo en el Núcleo geológico, aliméntalo con 20 MW y perfora hasta el corazón del planeta.', { kind: 'core', kw: 20000, heat: 10, wear: 0 }),
+  nucleo_taladro: B('Taladro del Núcleo', 'Únicos', 6, 7, { nucleo: 8, compuesto: 150, aleacion: 240, modulo: 80, l_tungsteno: 120, hormigon: 800 }, 'La obra final. Constrúyelo en el Núcleo geológico, aliméntalo con 20 MW y perfora hasta el corazón del planeta.', { kind: 'core', kw: 20000, heat: 10, wear: 0 }),
 };
 delete BUILDINGS.sintesis.cost.compuesto;
 export const BK = Object.keys(BUILDINGS);
