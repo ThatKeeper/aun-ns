@@ -77,7 +77,7 @@ export class Machines {
     }
     b.sat ??= 0; const T = b.T || 16, hot = T <= 120 ? 1 : Math.max(0, 1 - (T - 120) / 80), wearE = b.c >= 50 ? 1 : .5 + b.c / 100, pw = d.kw ? b.pole ? b.sat : 0 : 1; b.eff = hot * wearE * pw * (b.mono ? 1.5 : 1);
     const run = this[k]; if (run) { const r = run.call(this, b, dt); st = r[0]; util = r[1]; }
-    if (d.kw && b.want > 0 && pw < .1 && st !== 3) { st = 4; b.why = b.pole ? (b.net?.trip > 0 ? 'Red disparada por sobrecarga.' : 'La red no da abasto.') : 'Sin poste a su alcance.'; util = 0; }
+    if (d.kw && b.want > 0 && pw < .1 && st !== 3) { st = 4; b.why = b.pole ? (b.net?.trip > 0 ? 'Red disparada por sobrecarga.' : b.net?.dead ? 'Sin conectar a un generador: faltan postes entre los dos.' : 'La red no da abasto.') : 'Sin poste a su alcance.'; util = 0; }
     if (hot <= .02 && st === 2) { st = 3; b.why = 'Sobrecalentada. Acerca un refrigerador o llévala a una zona más fría.'; }
     b.st = st; b.util = (b.util || 0) * .9 + util * .1; this.cool(b, util, dt);
     if (util > 0) { const pol = g.env.polAt(b.x, b.y); b.c -= (d.wear || 0) * util * dt * .03 * (1 + pol / 90) * (T > 120 ? 1 + (T - 120) / 40 : 1) * (1 + g.fx.wear); if (b.c <= 0) { b.c = 0; g.alert('averia', 2, `${b.name || d.n}: avería por desgaste`, b, { key: 'av' + b.id, fix: 'Repárala con repuestos o construye un taller de mantenimiento cerca.' }); g.emit('break', b); }

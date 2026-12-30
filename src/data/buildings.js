@@ -6,7 +6,7 @@ const M = (w, h, m, kw, x = {}) => ({ kind: 'craft', m, kw, out: out(w, h), heat
 export const BUILDINGS = {
   // ——— Extracción
   perforador: B('Perforador a carbón', 'Extracción', 2, 3, { l_hierro: 6, piedra: 10 }, 'Rudimentario. Quema carbón o madera, no necesita red. Extrae la veta que tiene debajo.', { kind: 'drill', fuel: 90, tier: 1, rx: 2, ry: 6, rate: .28, out: out(2, 3), heat: 1, pol: 3, wear: 1.2 }),
-  taladro: B('Taladro', 'Extracción', 3, 4, { p_hierro: 6, engranaje: 2, cable: 4 }, 'Taladro eléctrico vertical para vetas cercanas.', { kind: 'drill', kw: 50, tier: 2, rx: 3, ry: 9, rate: .6, out: out(3, 4), heat: 1.2, pol: 1, wear: 1 }),
+  taladro: B('Taladro eléctrico', 'Extracción', 3, 4, { p_hierro: 6, engranaje: 2, cable: 4 }, 'Vertical, para vetas cercanas. Necesita un poste al lado.', { kind: 'drill', kw: 50, tier: 2, rx: 3, ry: 9, rate: .6, out: out(3, 4), heat: 1.2, pol: 1, wear: 1 }),
   perforadora: B('Perforadora industrial', 'Extracción', 3, 5, { p_acero: 10, componente: 6, circuito: 4 }, 'Dos cabezales. Atraviesa roca de nivel 3.', { kind: 'drill', kw: 160, tier: 3, rx: 4, ry: 14, rate: 1.4, out: out(3, 5), heat: 2.5, pol: 2, wear: 1.1 }),
   excavadora: B('Excavadora', 'Extracción', 4, 3, { p_hierro: 10, componente: 3 }, 'Arranca el propio terreno: piedra, arena, arcilla o caliza según el suelo que pisa. No agota.', { kind: 'digger', kw: 60, tier: 2, rate: .9, out: out(4, 3), heat: 1.2, pol: 2, wear: 1 }),
   tuneladora: B('Tuneladora', 'Extracción', 4, 3, { p_acero: 12, componente: 10, circuito: 4 }, 'Abre una galería horizontal de 3 casillas de alto y entrega el escombro por detrás. Gira para elegir el sentido.', { kind: 'tunnel', kw: 180, tier: 3, len: 60, out: [[3, 2, 0]], heat: 3, pol: 2, wear: 1.5 }),

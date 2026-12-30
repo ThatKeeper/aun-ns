@@ -36,7 +36,7 @@ export class Player {
   /** Tres saltos seguidos en un hoyo del que no se sale a pie: es que falta una escalera. */
   jumped() {
     const g = this.g, t = g.time, J = this.jl = (this.jl || []).filter(j => t - j[0] < 8 && Math.abs(j[1] - this.y) < 2 && Math.abs(j[2] - this.x) < 5); J.push([t, this.y, this.x]); if (J.length < 3 || g.fx.jet || t - (this.jt ?? -99) < 45) return;
-    const X = Math.floor(this.x), Y = Math.round(this.y), wall = s => { for (let k = 1; k <= 6; k++) if ([1, 2, 3].every(j => this.solidAt(X + s * k, Y - j))) return true; return false; }; if (wall(-1) && wall(1)) { this.jt = t; g.emit('trapped'); }
+    const X = Math.floor(this.x), Y = Math.round(this.y), wall = s => { for (let k = 1; k <= 6; k++) if ([1, 2, 3].every(j => this.solidAt(X + s * k, Y - j))) { let n = 3; while (n < 200 && this.solidAt(X + s * k, Y - n - 1)) n++; return n; } return 0; }, need = Math.min(wall(-1), wall(1)); if (need) { this.jt = t; g.emit('trapped', { need, have: g.free ? need : g.avail('madera') }); }
   }
   hurt(d, why) { if (this.dead > 0) return; this.hp -= d; this.hit = .3; if (this.hp <= 0) { this.dead = 2.5; this.g.emit('death'); const k = Object.keys(this.bag); let n = 0; for (const i of k) { const m = Math.floor(this.bag[i] * .3); add(this.bag, i, -m); n += m; } this.g.alert('rescate', 3, `Rescate de emergencia (${String(why).toLowerCase()}). Pierdes ${n} unidades de carga`, null, { key: 'dead' + this.g.sec, fix: 'Investiga trajes en la rama de Geología antes de bajar más.' }); } }
   respawn() { const h = this.g.hq; this.hp = 100; this.x = h.x + 2; this.y = h.y + h.h; this.vx = this.vy = 0; this.rover = false; }
