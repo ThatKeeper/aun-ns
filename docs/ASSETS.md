@@ -11,11 +11,11 @@ El pack recibido contiene 43 archivos: 41 PNG y 2 JSON. Está en `assets/` sin m
 | Terreno | `tile_crack_overlay` |
 | Cuevas | `deco_crystal_glow`, musgo |
 | Energía | `power_pole` |
-| Interfaz | `ui_status_lights` |
+| Interfaz | `ui_status_lights`, `ui_window`, `ui_slot`, `ui_button` |
 
 ## Del pack, usados a través de su código
 
-El pack trae los programas que dibujan sus piezas. Se reutilizan para obtener más fotogramas, variantes de color y tamaños: taladro, trituradora, generador, cintas, terreno de pizarra, mena e iconos de hierro, ventana, ranura y botón.
+El pack trae los programas que dibujan sus piezas. Se reutilizan para obtener más fotogramas, variantes de color y tamaños: taladro, trituradora, generador, cintas, terreno de pizarra, mena e iconos de hierro.
 
 ## Del pack, recoloreados
 
