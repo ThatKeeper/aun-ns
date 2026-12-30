@@ -8,6 +8,7 @@
     "dev": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
     "test": "node --test tests/*.test.js",
+    "ritmo": "node tools/ritmo.mjs",
     "art": "python3 tools/art/build_game.py && python3 tools/art/build_ui.py"
   },
   "devDependencies": {

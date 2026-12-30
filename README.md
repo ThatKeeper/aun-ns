@@ -54,4 +54,5 @@ Las teclas se cambian en Ajustes. En pantallas táctiles aparecen botones de mov
 - [Diseño y equilibrio](docs/DISENO.md)
 - [Arquitectura](docs/ARQUITECTURA.md)
 - [Inventario de assets](docs/ASSETS.md)
+- [Plan de la fase 2](docs/FASE2.md)
 - [Estado, validación y limitaciones](docs/ESTADO.md)
